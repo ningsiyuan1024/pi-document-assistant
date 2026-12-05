@@ -1,0 +1,116 @@
+{
+  "source_documents_active_http": 1000,
+  "ingested_runtime_chunks_http": 15143,
+  "collection_id": "support",
+  "embedding_provider": "hash",
+  "embedding_dimension": 256,
+  "source_ids_sha256": "c43d4943fb71d3657958ed2b3000bf5172ebfd52fce0310a92c143c278615a4a",
+  "sample_order": "sha256(namespace + document_id), document_id tiebreaker",
+  "sample_namespace": "mtrag-govt-sdk-v1/",
+  "queries_with_all_labelled_sources_present": 11,
+  "queries_with_any_labelled_source_present": 36,
+  "queries_with_no_labelled_source_present": 165,
+  "unauthenticated_chat_status": 401,
+  "out_of_vocabulary_query": {
+    "cited_documents": [],
+    "out_of_collection_citations": 0
+  },
+  "variants": {
+    "last_turn": {
+      "query_requests": 201,
+      "successful_requests": 201,
+      "request_errors": 0,
+      "queries_with_citations": 201,
+      "out_of_collection_citations": 0,
+      "verification_statuses": {
+        "extractive": 201
+      },
+      "covered_query_citation_metrics": {
+        "queries": 36,
+        "positive_labels": 39,
+        "queries_with_no_ranked_label": 25,
+        "mrr": 0.25,
+        "mrr_at_10": 0.25,
+        "at_1": {
+          "queries_with_hit": 7,
+          "positive_labels_retrieved": 7,
+          "hit_rate": 0.194444,
+          "macro_recall": 0.194444
+        },
+        "at_5": {
+          "queries_with_hit": 11,
+          "positive_labels_retrieved": 11,
+          "hit_rate": 0.305556,
+          "macro_recall": 0.291667
+        },
+        "at_10": {
+          "queries_with_hit": 11,
+          "positive_labels_retrieved": 11,
+          "hit_rate": 0.305556,
+          "macro_recall": 0.291667
+        },
+        "at_20": {
+          "queries_with_hit": 11,
+          "positive_labels_retrieved": 11,
+          "hit_rate": 0.305556,
+          "macro_recall": 0.291667
+        },
+        "at_100": {
+          "queries_with_hit": 11,
+          "positive_labels_retrieved": 11,
+          "hit_rate": 0.305556,
+          "macro_recall": 0.291667
+        }
+      }
+    },
+    "ibm_rewrite": {
+      "query_requests": 201,
+      "successful_requests": 201,
+      "request_errors": 0,
+      "queries_with_citations": 201,
+      "out_of_collection_citations": 0,
+      "verification_statuses": {
+        "extractive": 201
+      },
+      "covered_query_citation_metrics": {
+        "queries": 36,
+        "positive_labels": 39,
+        "queries_with_no_ranked_label": 20,
+        "mrr": 0.347222,
+        "mrr_at_10": 0.347222,
+        "at_1": {
+          "queries_with_hit": 9,
+          "positive_labels_retrieved": 9,
+          "hit_rate": 0.25,
+          "macro_recall": 0.236111
+        },
+        "at_5": {
+          "queries_with_hit": 16,
+          "positive_labels_retrieved": 17,
+          "hit_rate": 0.444444,
+          "macro_recall": 0.416667
+        },
+        "at_10": {
+          "queries_with_hit": 16,
+          "positive_labels_retrieved": 17,
+          "hit_rate": 0.444444,
+          "macro_recall": 0.416667
+        },
+        "at_20": {
+          "queries_with_hit": 16,
+          "positive_labels_retrieved": 17,
+          "hit_rate": 0.444444,
+          "macro_recall": 0.416667
+        },
+        "at_100": {
+          "queries_with_hit": 16,
+          "positive_labels_retrieved": 17,
+          "hit_rate": 0.444444,
+          "macro_recall": 0.416667
+        }
+      }
+    }
+  },
+  "upstream_revision": "e0970de1b1207c2a9506adf238e6e1a22037e38a",
+  "bm25_file_sha256": "09b2a1201afca33bc3cc089aa6d99c426dbc27420c89d1a5768a46c52f144992"
+}

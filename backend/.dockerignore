@@ -1,0 +1,13 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+tests/
+evaluation/real_document_qa.json
+*.log
+.env
+.env.*
+build/
+dist/
+*.egg-info/

@@ -1,0 +1,33 @@
+{
+  "split": "official ShARC dev",
+  "sha256": "0eec74dd58bedab89d52eb1cc9eb0282196c890c49fad72fd31d7682e15b590b",
+  "cases": 2270,
+  "distinct_rule_texts": 68,
+  "distinct_source_urls": 24,
+  "with_user_scenario": 1839,
+  "with_history": 1509,
+  "runtime": "offline public Python SDK",
+  "context": "one workspace per supplied rule, independent session per utterance; prior turns supplied as input",
+  "decision_correct": 0,
+  "strict_decision_accuracy": 0.0,
+  "exact_follow_up_questions": 0,
+  "confusion": {
+    "yes": {
+      "unresolved": 804
+    },
+    "no": {
+      "unresolved": 766
+    },
+    "irrelevant": {
+      "unresolved": 138
+    },
+    "follow_up": {
+      "unresolved": 562
+    }
+  },
+  "verification": {
+    "extractive": 2226,
+    "unverified": 44
+  },
+  "rows_sha256": "0c48c73ab22f7da71d158d76a0c6ed11fd7e9542aaf289196715a789109e39b4"
+}

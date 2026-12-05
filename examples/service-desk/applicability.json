@@ -1,0 +1,55 @@
+{
+  "bindings": [
+    {
+      "model": "Desk-D1",
+      "department": "equipment",
+      "file_name": "equipment/D1.md",
+      "source": "文件标题标明设备型号"
+    },
+    {
+      "model": "Desk-D10",
+      "department": "equipment",
+      "file_name": "equipment/D10.md",
+      "source": "文件标题标明设备型号"
+    },
+    {
+      "model": "云笺",
+      "version": "2.1",
+      "department": "software",
+      "file_name": "software/2.1.txt",
+      "source": "文件首行标明软件名称和版本"
+    },
+    {
+      "model": "云笺",
+      "version": "2.10",
+      "department": "software",
+      "file_name": "software/2.10.txt",
+      "source": "文件首行标明软件名称和版本"
+    }
+  ],
+  "clarifications": [
+    {
+      "terms": [
+        "领取回执"
+      ],
+      "models": [
+        "Desk-D1",
+        "Desk-D10"
+      ],
+      "question": "请问设备型号是什么？"
+    },
+    {
+      "terms": [
+        "导出回执"
+      ],
+      "models": [
+        "云笺"
+      ],
+      "versions": [
+        "2.1",
+        "2.10"
+      ],
+      "question": "请问云笺版本是什么？"
+    }
+  ]
+}

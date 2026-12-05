@@ -1,0 +1,263 @@
+{
+  "documents": [
+    {
+      "path": "../manuals/Demo-A1.html",
+      "department": "support"
+    },
+    {
+      "path": "../manuals/Demo-A10.html",
+      "department": "support"
+    },
+    {
+      "path": "billing-2.1.txt",
+      "department": "software"
+    },
+    {
+      "path": "billing-2.10.txt",
+      "department": "software"
+    },
+    {
+      "path": "day-students.txt",
+      "department": "school"
+    },
+    {
+      "path": "evening-students.txt",
+      "department": "school"
+    },
+    {
+      "path": "visitor.txt",
+      "department": "visitors"
+    }
+  ],
+  "cases": [
+    {
+      "id": "a1",
+      "category": "型号",
+      "department": "support",
+      "turns": [
+        {
+          "query": "Demo-A1 随机附带的电池是什么型号？",
+          "status": "extractive",
+          "contains": "Cell-14",
+          "forbidden": [
+            "Cell-28"
+          ],
+          "sources": [
+            "Demo-A1.html"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a10",
+      "category": "型号",
+      "department": "support",
+      "turns": [
+        {
+          "query": "Demo-A10 随机附带的电池是什么型号？",
+          "status": "extractive",
+          "contains": "Cell-28",
+          "forbidden": [
+            "Cell-14"
+          ],
+          "sources": [
+            "Demo-A10.html"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v21",
+      "category": "软件版本",
+      "department": "software",
+      "turns": [
+        {
+          "query": "星桥账本 v2.1 的月报导出指令是什么？",
+          "status": "extractive",
+          "contains": "取回表格",
+          "forbidden": [
+            "下载归档包"
+          ],
+          "sources": [
+            "billing-2.1.txt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v210",
+      "category": "软件版本",
+      "department": "software",
+      "turns": [
+        {
+          "query": "星桥账本 v2.10 的月报导出指令是什么？",
+          "status": "extractive",
+          "contains": "下载归档包",
+          "forbidden": [
+            "取回表格"
+          ],
+          "sources": [
+            "billing-2.10.txt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "model-reply",
+      "category": "多轮澄清",
+      "department": "support",
+      "turns": [
+        {
+          "query": "随机附带的电池是什么型号？",
+          "status": "clarification",
+          "contains": "型号",
+          "forbidden": [
+            "Cell-14",
+            "Cell-28"
+          ],
+          "sources": []
+        },
+        {
+          "query": "Demo-A10",
+          "status": "extractive",
+          "contains": "Cell-28",
+          "forbidden": [
+            "Cell-14"
+          ],
+          "sources": [
+            "Demo-A10.html"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "version-reply",
+      "category": "多轮澄清",
+      "department": "software",
+      "turns": [
+        {
+          "query": "星桥账本的月报导出指令是什么？",
+          "status": "clarification",
+          "contains": "版本",
+          "forbidden": [
+            "取回表格",
+            "下载归档包"
+          ],
+          "sources": []
+        },
+        {
+          "query": "版本是 2.1",
+          "status": "extractive",
+          "contains": "取回表格",
+          "forbidden": [
+            "下载归档包"
+          ],
+          "sources": [
+            "billing-2.1.txt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "campus-rule",
+      "category": "共同规则",
+      "department": "school",
+      "turns": [
+        {
+          "query": "补领通行证要去哪里办？",
+          "status": "extractive",
+          "contains": "梧桐楼西厅",
+          "forbidden": [
+            "南门岗亭"
+          ],
+          "sources": [
+            "day-students.txt",
+            "evening-students.txt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "visitor-rule",
+      "category": "错误引用",
+      "department": "visitors",
+      "turns": [
+        {
+          "query": "补领通行证要去哪里办？",
+          "status": "extractive",
+          "contains": "南门岗亭",
+          "forbidden": [
+            "梧桐楼西厅"
+          ],
+          "sources": [
+            "visitor.txt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "paraphrase-v210",
+      "category": "同义改写",
+      "department": "software",
+      "turns": [
+        {
+          "query": "星桥账本 v2.10 的月报要怎样下载？",
+          "status": "extractive",
+          "contains": "下载归档包",
+          "forbidden": ["取回表格"],
+          "sources": ["billing-2.10.txt"]
+        }
+      ]
+    },
+    {
+      "id": "missing-topic",
+      "category": "无证据",
+      "department": "software",
+      "turns": [
+        {
+          "query": "星桥账本 v2.10 的云端存储容量上限是多少？",
+          "status": "unverified",
+          "contains": "未提供",
+          "forbidden": ["取回表格", "下载归档包"],
+          "sources": []
+        }
+      ]
+    },
+    {
+      "id": "unknown-version",
+      "category": "无证据",
+      "department": "software",
+      "turns": [
+        {
+          "query": "星桥账本 v9.5 的月报导出指令是什么？",
+          "status": "unverified",
+          "contains": "没有与所给条件匹配",
+          "retrieved_count": 0,
+          "forbidden": [
+            "取回表格",
+            "下载归档包"
+          ],
+          "sources": []
+        }
+      ]
+    },
+    {
+      "id": "empty-collection",
+      "category": "无证据",
+      "department": "night-school",
+      "turns": [
+        {
+          "query": "补领通行证需要去哪里？",
+          "status": "unverified",
+          "contains": "未提供明确答案",
+          "retrieved_count": 0,
+          "forbidden": [
+            "南门岗亭",
+            "梧桐楼西厅"
+          ],
+          "sources": []
+        }
+      ]
+    }
+  ]
+}

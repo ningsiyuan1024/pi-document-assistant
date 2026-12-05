@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "name": "澄川学院办事制度（虚构）",
+  "collections": [
+    {
+      "id": "registry",
+      "name": "学籍办公室",
+      "directories": [
+        "registry"
+      ]
+    },
+    {
+      "id": "accounts",
+      "name": "财务办公室",
+      "directories": [
+        "accounts"
+      ]
+    },
+    {
+      "id": "facilities",
+      "name": "设施办公室",
+      "directories": [
+        "facilities"
+      ]
+    }
+  ]
+}

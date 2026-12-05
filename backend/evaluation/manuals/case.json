@@ -1,0 +1,18 @@
+{
+  "documents": [
+    "Demo-A1.html",
+    "Demo-A10.html"
+  ],
+  "questions": [
+    {
+      "query": "Demo-A1 随机附带的电池是什么型号？",
+      "source": "Demo-A1.html",
+      "evidence": "Cell-14"
+    },
+    {
+      "query": "Demo-A10 随机附带的电池是什么型号？",
+      "source": "Demo-A10.html",
+      "evidence": "Cell-28"
+    }
+  ]
+}

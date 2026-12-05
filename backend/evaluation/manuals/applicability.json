@@ -1,0 +1,23 @@
+{
+  "bindings": [
+    {
+      "model": "Demo-A1",
+      "department": "support",
+      "file_name": "Demo-A1.html",
+      "source": "evaluation/manuals/case.json，Demo-A1 测试题指定的手册"
+    },
+    {
+      "model": "Demo-A10",
+      "department": "support",
+      "file_name": "Demo-A10.html",
+      "source": "evaluation/manuals/case.json，Demo-A10 测试题指定的手册"
+    }
+  ],
+  "clarifications": [
+    {
+      "terms": ["随机附带的电池"],
+      "models": ["Demo-A1", "Demo-A10"],
+      "question": "请问设备型号是什么？"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "cases.json": "f39d7d03c31b5021eb300dbf10528bd105f3da54c421dd57a4e4da3a72787b40",
+  "document-pack.json": "2a5fdab62f0918dde9e2cf5df28e4937b12f0445971ad0a7208a4267ca7a5669",
+  "run.py": "3f58e86b0e868edcb6ab2f102384c28a38a53cfd48afb1fc77161917c9cc1fc0",
+  "score.py": "819d3b83c9347b299b73dd566640e0362f0d063bbc2ddb61bd1b5b4aafbebf01",
+  "travel/common.txt": "d47e95a248515bac09db4c7455c56034863907e8d8ac00851b0f304aefa584fe",
+  "travel/north-new.txt": "d288a73b38f02e0ce15253a1104e33044681b16a8efe106d8ba3e9462b3120fa",
+  "travel/north-old.txt": "d281340362b5ade37d949cf147ecd0ead8ac6f57a5f78610b5af3a8e360d4abf",
+  "travel/small.txt": "74f0a82bfaf98e9669bb03a018fdd97b5093701a0097c6def9374acde1787a64",
+  "travel/south.txt": "9546f3a637eb9ce33c7e74c0119305931a349a6cd89aa07c8de7b2aa7599c3a0"
+}

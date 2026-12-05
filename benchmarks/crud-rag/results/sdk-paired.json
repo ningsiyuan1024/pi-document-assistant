@@ -1,0 +1,195 @@
+{
+  "protocol": "crud-sdk-citations-v1",
+  "upstream_revision": "1aace383994e1f68efa12cf2a8e2dadfb4102ceb",
+  "split_sha256": "b199fb281ac526c1c8da7364cad7ea22b7f6fe1d4167e511edbdda8ad3bd943a",
+  "source_ids_sha256": "0c07590d4b4083ae3c48d7a326a277d20cda38291a62f2f63cf1a9eea58d5226",
+  "selected_qids_sha256": "74a96f6ebb8278680896de3c2a2eaeacc56dbabc03b181262e6ab052212c1d13",
+  "corpus_count": 486,
+  "per_type_per_partition": 25,
+  "extra_non_gold_documents": 200,
+  "python": "3.12.10",
+  "jieba": "0.42.1",
+  "scope": "Label-enriched public SDK source-citation pilot. Normal offline import, hybrid retrieval, extractive answer, and returned citations. Source identity is the SHA-256 of the trimmed upstream news text. Duplicate reference texts count once.",
+  "news_collections": 1,
+  "separate_synthetic_control_collections": 2,
+  "runtime_sha256": {
+    "frozen": "a2bfc00ea9032246af7999c6ab2b2e5bfca869d69b41865630650bb5a9c7e346",
+    "paired": "491c56da6509ad4ac56a027742122a2ba46baf539a81e931535628add65eb524"
+  },
+  "evaluator_sha256": {
+    "frozen_run": "224eafb58b1a07bcaf7dadd7ba5e38c2d86a6afae006b897c3775392e6df89e9",
+    "paired_hash_run": "9f790aaf735bd5fcf435eca250d87908693417198552d01eafcb34f8659e80b0",
+    "paired_bge_run": "825e2626bcfb4d4180b0283861e88af63753bfeb9738bcfb590990762bd0e972",
+    "distributed_cli": "81d529d881c0c2e66fb6279db9dcb52887477e188ad6af74aa5278bc276722b6"
+  },
+  "embedding": {
+    "hash": {
+      "provider": "hash",
+      "dimension": 256
+    },
+    "bge": {
+      "provider": "bge_onnx",
+      "dimension": 512,
+      "artifacts": {
+        "model.onnx": "15b717c382bcb518ba457b93ea6850ede7f4f1cd8937454aa06972366cd19bcc",
+        "tokenizer.json": "48cea5d44424912a6fd1ea647bf4fe50b55ab8b1e5879c3275f80e339e8fae26"
+      },
+      "onnxruntime": "1.20.1",
+      "tokenizers": "0.22.2"
+    }
+  },
+  "source_level_results": [
+    {
+      "partition": "dev",
+      "nominal_sources": 1,
+      "questions": 25,
+      "distinct_gold_sources": 25,
+      "all_gold_cited": {
+        "frozen_hash": 25,
+        "hash": 25,
+        "bge": 25
+      },
+      "gold_sources_cited": {
+        "frozen_hash": 25,
+        "hash": 25,
+        "bge": 25
+      }
+    },
+    {
+      "partition": "dev",
+      "nominal_sources": 2,
+      "questions": 25,
+      "distinct_gold_sources": 50,
+      "all_gold_cited": {
+        "frozen_hash": 16,
+        "hash": 15,
+        "bge": 16
+      },
+      "gold_sources_cited": {
+        "frozen_hash": 41,
+        "hash": 40,
+        "bge": 41
+      }
+    },
+    {
+      "partition": "dev",
+      "nominal_sources": 3,
+      "questions": 25,
+      "distinct_gold_sources": 72,
+      "all_gold_cited": {
+        "frozen_hash": 6,
+        "hash": 6,
+        "bge": 5
+      },
+      "gold_sources_cited": {
+        "frozen_hash": 45,
+        "hash": 46,
+        "bge": 45
+      }
+    },
+    {
+      "partition": "holdout",
+      "nominal_sources": 1,
+      "questions": 25,
+      "distinct_gold_sources": 25,
+      "all_gold_cited": {
+        "frozen_hash": 25,
+        "hash": 25,
+        "bge": 25
+      },
+      "gold_sources_cited": {
+        "frozen_hash": 25,
+        "hash": 25,
+        "bge": 25
+      }
+    },
+    {
+      "partition": "holdout",
+      "nominal_sources": 2,
+      "questions": 25,
+      "distinct_gold_sources": 49,
+      "all_gold_cited": {
+        "frozen_hash": 17,
+        "hash": 18,
+        "bge": 19
+      },
+      "gold_sources_cited": {
+        "frozen_hash": 41,
+        "hash": 42,
+        "bge": 43
+      }
+    },
+    {
+      "partition": "holdout",
+      "nominal_sources": 3,
+      "questions": 25,
+      "distinct_gold_sources": 75,
+      "all_gold_cited": {
+        "frozen_hash": 8,
+        "hash": 7,
+        "bge": 8
+      },
+      "gold_sources_cited": {
+        "frozen_hash": 52,
+        "hash": 52,
+        "bge": 55
+      }
+    }
+  ],
+  "paired_all_gold_cited": {
+    "dev": {
+      "count": 75,
+      "events": 62,
+      "baseline_all_hits": 46,
+      "treatment_all_hits": 46,
+      "gained": 1,
+      "lost": 1,
+      "delta": 0.0,
+      "interval_95_percentile": [
+        -0.039,
+        0.0405
+      ]
+    },
+    "holdout": {
+      "count": 75,
+      "events": 69,
+      "baseline_all_hits": 50,
+      "treatment_all_hits": 52,
+      "gained": 2,
+      "lost": 0,
+      "delta": 0.0267,
+      "interval_95_percentile": [
+        0.0,
+        0.0658
+      ]
+    }
+  },
+  "paired_interval": "10,000 event-cluster bootstrap samples. Two-sided percentile interval of BGE minus hash all-source citation rate. Seed 20261204.",
+  "controls": {
+    "frozen_hash": {
+      "scored_requests": 150,
+      "request_errors": 0,
+      "outside_scope_citations": 0,
+      "invalid_reference_markers": 0,
+      "separate_control_checks": 13,
+      "control_passes": 13
+    },
+    "hash": {
+      "scored_requests": 150,
+      "request_errors": 0,
+      "outside_scope_citations": 0,
+      "invalid_reference_markers": 0,
+      "separate_control_checks": 13,
+      "control_passes": 13
+    },
+    "bge": {
+      "scored_requests": 150,
+      "request_errors": 0,
+      "outside_scope_citations": 0,
+      "invalid_reference_markers": 0,
+      "separate_control_checks": 13,
+      "control_passes": 13
+    }
+  },
+  "hash_runtime_repeat_identical": true
+}

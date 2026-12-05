@@ -1,0 +1,10 @@
+# Source archives contain the application and redistributable demonstration fixtures.
+# Keep locally supplied reference material in its original checkout.
+department_files export-ignore
+department_files/** export-ignore
+design_files export-ignore
+design_files/** export-ignore
+DELIVERY.md export-ignore
+docs/change-audit.md export-ignore
+backend/evaluation/real_document_qa.json export-ignore
+benchmarks/mtrag-govt/stock_bm25.py -text

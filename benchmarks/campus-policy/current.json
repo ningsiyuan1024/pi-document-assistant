@@ -1,0 +1,262 @@
+{
+  "format": 2,
+  "runtime": "offline authenticated chat, hash embeddings, no external model",
+  "source_hashes": {
+    "registry/补证办法.md": "sha256:11338842dd5223d66e397694ea17c69b429234f5ae24bf3011ea7838cc7e835c",
+    "facilities/门卡管理.md": "sha256:6f29b166f39c634fc2270c54f1bab3971d0917d832c666c286e97d9ef558275e",
+    "accounts/补证收费.md": "sha256:f91db202c7fc9a6717ab5d711260c4cf425eb10d42bf4df307a943cc9af9c851"
+  },
+  "questions_sha256": "d6b30f11ec17ade62587bb9ba46e4d2baf62520df903978497597ae0bec14617",
+  "documents": 3,
+  "indexed_chunks": 6,
+  "summary": {
+    "questions": 10,
+    "request_errors": 0,
+    "routed_exactly": 9,
+    "answerable_questions": 8,
+    "unsupported_questions": 2,
+    "mean_clause_recall_at_5": 1.0,
+    "clause_mrr_at_5": 0.9375,
+    "correctly_abstained": 2,
+    "answer_contract_passed": 8,
+    "supporting_citations": 9,
+    "citations": 10
+  },
+  "rows": [
+    {
+      "id": "identity",
+      "gold_clause_count": 1,
+      "route": [
+        "registry"
+      ],
+      "route_exact": true,
+      "clause_ranks": [
+        1
+      ],
+      "facts_with_cited_clause": 1,
+      "supporting_citations": 1,
+      "citation_count": 1,
+      "answer_contract_passed": true,
+      "answer": "检索到的文档原文：\n[来源1] 申请人到紫竹楼一层核验身份。",
+      "status": "extractive",
+      "citations": [
+        {
+          "source": "registry/补证办法.md",
+          "chunk_index": 0,
+          "snippet": "申请人到紫竹楼一层核验身份。"
+        }
+      ]
+    },
+    {
+      "id": "collect",
+      "gold_clause_count": 1,
+      "route": [
+        "registry"
+      ],
+      "route_exact": true,
+      "clause_ranks": [
+        1
+      ],
+      "facts_with_cited_clause": 1,
+      "supporting_citations": 1,
+      "citation_count": 1,
+      "answer_contract_passed": true,
+      "answer": "检索到的文档原文：\n[来源1] 补领完成后到翠竹楼三层领取新证。",
+      "status": "extractive",
+      "citations": [
+        {
+          "source": "registry/补证办法.md",
+          "chunk_index": 1,
+          "snippet": "补领完成后到翠竹楼三层领取新证。"
+        }
+      ]
+    },
+    {
+      "id": "cost",
+      "gold_clause_count": 1,
+      "route": [
+        "accounts"
+      ],
+      "route_exact": true,
+      "clause_ranks": [
+        1
+      ],
+      "facts_with_cited_clause": 1,
+      "supporting_citations": 1,
+      "citation_count": 1,
+      "answer_contract_passed": true,
+      "answer": "检索到的文档原文：\n[来源1] 补领校园证件的工本费为35元。",
+      "status": "extractive",
+      "citations": [
+        {
+          "source": "accounts/补证收费.md",
+          "chunk_index": 0,
+          "snippet": "补领校园证件的工本费为35元。"
+        }
+      ]
+    },
+    {
+      "id": "receipt",
+      "gold_clause_count": 1,
+      "route": [
+        "accounts"
+      ],
+      "route_exact": true,
+      "clause_ranks": [
+        1
+      ],
+      "facts_with_cited_clause": 1,
+      "supporting_citations": 1,
+      "citation_count": 1,
+      "answer_contract_passed": true,
+      "answer": "检索到的文档原文：\n[来源1] 缴费后财务窗口开具电子收据。",
+      "status": "extractive",
+      "citations": [
+        {
+          "source": "accounts/补证收费.md",
+          "chunk_index": 1,
+          "snippet": "缴费后财务窗口开具电子收据。"
+        }
+      ]
+    },
+    {
+      "id": "door-card",
+      "gold_clause_count": 1,
+      "route": [
+        "facilities"
+      ],
+      "route_exact": true,
+      "clause_ranks": [
+        2
+      ],
+      "facts_with_cited_clause": 1,
+      "supporting_citations": 1,
+      "citation_count": 2,
+      "answer_contract_passed": false,
+      "answer": "检索到的文档原文：\n[来源1] 获批的实验室门卡在白杨楼二层领取。\n\n[来源2] 退回的实验室门卡须在当日注销。",
+      "status": "extractive",
+      "citations": [
+        {
+          "source": "facilities/门卡管理.md",
+          "chunk_index": 0,
+          "snippet": "获批的实验室门卡在白杨楼二层领取。"
+        },
+        {
+          "source": "facilities/门卡管理.md",
+          "chunk_index": 1,
+          "snippet": "退回的实验室门卡须在当日注销。"
+        }
+      ]
+    },
+    {
+      "id": "both",
+      "gold_clause_count": 2,
+      "route": [
+        "registry",
+        "accounts"
+      ],
+      "route_exact": true,
+      "clause_ranks": [
+        2,
+        1
+      ],
+      "facts_with_cited_clause": 2,
+      "supporting_citations": 2,
+      "citation_count": 2,
+      "answer_contract_passed": true,
+      "answer": "检索到的文档原文：\n[来源1] 补领校园证件的工本费为35元。\n\n[来源2] 申请人到紫竹楼一层核验身份。",
+      "status": "extractive",
+      "citations": [
+        {
+          "source": "accounts/补证收费.md",
+          "chunk_index": 0,
+          "snippet": "补领校园证件的工本费为35元。"
+        },
+        {
+          "source": "registry/补证办法.md",
+          "chunk_index": 0,
+          "snippet": "申请人到紫竹楼一层核验身份。"
+        }
+      ]
+    },
+    {
+      "id": "same-doc",
+      "gold_clause_count": 2,
+      "route": [
+        "registry"
+      ],
+      "route_exact": true,
+      "clause_ranks": [
+        1,
+        2
+      ],
+      "facts_with_cited_clause": 1,
+      "supporting_citations": 1,
+      "citation_count": 1,
+      "answer_contract_passed": false,
+      "answer": "检索到的文档原文：\n[来源1] 补领完成后到翠竹楼三层领取新证。",
+      "status": "extractive",
+      "citations": [
+        {
+          "source": "registry/补证办法.md",
+          "chunk_index": 1,
+          "snippet": "补领完成后到翠竹楼三层领取新证。"
+        }
+      ]
+    },
+    {
+      "id": "no-dept-in-question",
+      "gold_clause_count": 1,
+      "route": [],
+      "route_exact": false,
+      "clause_ranks": [
+        1
+      ],
+      "facts_with_cited_clause": 1,
+      "supporting_citations": 1,
+      "citation_count": 1,
+      "answer_contract_passed": true,
+      "answer": "检索到的文档原文：\n[来源1] 补领校园证件的工本费为35元。",
+      "status": "extractive",
+      "citations": [
+        {
+          "source": "accounts/补证收费.md",
+          "chunk_index": 0,
+          "snippet": "补领校园证件的工本费为35元。"
+        }
+      ]
+    },
+    {
+      "id": "no-phone",
+      "gold_clause_count": 0,
+      "route": [
+        "accounts"
+      ],
+      "route_exact": true,
+      "clause_ranks": [],
+      "facts_with_cited_clause": 0,
+      "supporting_citations": 0,
+      "citation_count": 0,
+      "answer_contract_passed": true,
+      "answer": "现有文档未提供所问联系方式。",
+      "status": "unverified",
+      "citations": []
+    },
+    {
+      "id": "no-email",
+      "gold_clause_count": 0,
+      "route": [
+        "facilities"
+      ],
+      "route_exact": true,
+      "clause_ranks": [],
+      "facts_with_cited_clause": 0,
+      "supporting_citations": 0,
+      "citation_count": 0,
+      "answer_contract_passed": true,
+      "answer": "现有文档未提供与问题主题相符的原文。",
+      "status": "unverified",
+      "citations": []
+    }
+  ]
+}

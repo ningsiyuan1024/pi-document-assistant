@@ -1,0 +1,86 @@
+{
+  "upstream": "1aace383994e1f68efa12cf2a8e2dadfb4102ceb",
+  "corpus": "3072 distinct QA source excerpts, normalized by stripping boundary whitespace",
+  "query_split": "int(sha256(('crud-topic-v1:'+event).encode()).hexdigest()[:8], 16) % 4 != 0",
+  "candidate_pool": 50,
+  "top_k": 5,
+  "arms": {
+    "base": "project BM25 formula with jieba",
+    "densecand0.5": "BM25/top score + 0.5 * normalized BGE cosine within lexical shortlist",
+    "rrf60": "reciprocal rank fusion (k=60) of BM25 and local BGE over full diagnostic pool"
+  },
+  "strata": [
+    {
+      "sources": 1,
+      "arm": "base",
+      "n": 609,
+      "all_sources": 607,
+      "gained": 0,
+      "lost": 0
+    },
+    {
+      "sources": 1,
+      "arm": "densecand0.5",
+      "n": 609,
+      "all_sources": 606,
+      "gained": 1,
+      "lost": 2
+    },
+    {
+      "sources": 1,
+      "arm": "rrf60",
+      "n": 609,
+      "all_sources": 601,
+      "gained": 1,
+      "lost": 7
+    },
+    {
+      "sources": 2,
+      "arm": "base",
+      "n": 607,
+      "all_sources": 501,
+      "gained": 0,
+      "lost": 0
+    },
+    {
+      "sources": 2,
+      "arm": "densecand0.5",
+      "n": 607,
+      "all_sources": 516,
+      "gained": 29,
+      "lost": 14
+    },
+    {
+      "sources": 2,
+      "arm": "rrf60",
+      "n": 607,
+      "all_sources": 503,
+      "gained": 38,
+      "lost": 36
+    },
+    {
+      "sources": 3,
+      "arm": "base",
+      "n": 607,
+      "all_sources": 355,
+      "gained": 0,
+      "lost": 0
+    },
+    {
+      "sources": 3,
+      "arm": "densecand0.5",
+      "n": 607,
+      "all_sources": 394,
+      "gained": 47,
+      "lost": 8
+    },
+    {
+      "sources": 3,
+      "arm": "rrf60",
+      "n": 607,
+      "all_sources": 383,
+      "gained": 54,
+      "lost": 26
+    }
+  ]
+}

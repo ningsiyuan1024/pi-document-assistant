@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "name": "富士充电支持复测",
+  "collections": [
+    {
+      "id": "camera",
+      "name": "相机支持",
+      "directories": [
+        "manuals"
+      ]
+    }
+  ],
+  "applicability": "applicability.json"
+}

@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "name": "设备与软件支持台",
+  "collections": [
+    {
+      "id": "equipment",
+      "name": "设备支持",
+      "directories": [
+        "equipment"
+      ]
+    },
+    {
+      "id": "software",
+      "name": "软件支持",
+      "directories": [
+        "software"
+      ]
+    }
+  ],
+  "applicability": "applicability.json"
+}

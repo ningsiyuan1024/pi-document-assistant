@@ -1,0 +1,133 @@
+{
+  "pack": "document-pack.json",
+  "cases": [
+    {
+      "id": "device-correction",
+      "category": "设备改口",
+      "turns": [
+        {
+          "query": "领取回执时按哪个键？",
+          "contains": "设备型号",
+          "sources": [],
+          "selection": "user",
+          "status": "clarification",
+          "forbidden": []
+        },
+        {
+          "query": "Desk-D10",
+          "contains": "绿色打印键",
+          "sources": [
+            "equipment/D10.md"
+          ],
+          "selection": "clarification_reply",
+          "status": "extractive",
+          "forbidden": [
+            "蓝色确认键"
+          ]
+        },
+        {
+          "query": "我说错了，是 Desk-D1",
+          "contains": "蓝色确认键",
+          "sources": [
+            "equipment/D1.md"
+          ],
+          "selection": "correction",
+          "status": "extractive",
+          "forbidden": [
+            "绿色打印键"
+          ]
+        },
+        {
+          "query": "那接下来怎么领取回执？",
+          "contains": "蓝色确认键",
+          "sources": [
+            "equipment/D1.md"
+          ],
+          "selection": "session",
+          "status": "extractive",
+          "forbidden": [
+            "绿色打印键"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "version-correction",
+      "category": "软件版本改口",
+      "turns": [
+        {
+          "query": "云笺怎样导出回执？",
+          "contains": "版本",
+          "sources": [],
+          "selection": "user",
+          "status": "clarification",
+          "forbidden": []
+        },
+        {
+          "query": "2.10",
+          "contains": "下载归档",
+          "sources": [
+            "software/2.10.txt"
+          ],
+          "selection": "clarification_reply",
+          "status": "extractive",
+          "forbidden": [
+            "另存文本"
+          ]
+        },
+        {
+          "query": "更正，是 2.1",
+          "contains": "另存文本",
+          "sources": [
+            "software/2.1.txt"
+          ],
+          "selection": "correction",
+          "status": "extractive",
+          "forbidden": [
+            "下载归档"
+          ]
+        },
+        {
+          "query": "那接下来怎么导出回执？",
+          "contains": "另存文本",
+          "sources": [
+            "software/2.1.txt"
+          ],
+          "selection": "session",
+          "status": "extractive",
+          "forbidden": [
+            "下载归档"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "missing-fact",
+      "category": "缺证据后续问",
+      "turns": [
+        {
+          "query": "云笺 2.10 的保温杯直径是多少？",
+          "contains": "未提供",
+          "sources": [],
+          "selection": "user",
+          "status": "unverified",
+          "forbidden": [
+            "下载归档"
+          ]
+        },
+        {
+          "query": "那接下来怎么导出回执？",
+          "contains": "下载归档",
+          "sources": [
+            "software/2.10.txt"
+          ],
+          "selection": "session",
+          "status": "extractive",
+          "forbidden": [
+            "另存文本"
+          ]
+        }
+      ]
+    }
+  ]
+}

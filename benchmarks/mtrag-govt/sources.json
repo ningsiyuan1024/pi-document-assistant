@@ -1,0 +1,34 @@
+{
+  "raw_root": "https://raw.githubusercontent.com/IBM/mt-rag-benchmark",
+  "revision": "e0970de1b1207c2a9506adf238e6e1a22037e38a",
+  "files": {
+    "govt-passage.jsonl.zip": {
+      "path": "corpora/passage_level/govt.jsonl.zip",
+      "sha256": "09adcc5a1a8d11e362c66d7dbf0ef2ea338df4327d655102bf91ea8e258399f6"
+    },
+    "govt-document.jsonl.zip": {
+      "path": "corpora/document_level/govt.jsonl.zip",
+      "sha256": "12c55e6829b3561b8a0b53d37e58d0b4f24892e1fa7a4b6ee882f90c3baf5529"
+    },
+    "qrels-dev.tsv": {
+      "path": "mtrag-human/retrieval_tasks/govt/qrels/dev.tsv",
+      "sha256": "46acb9b882297b6ff68978a56fd4ec57ea1c340cd604c62787a9ad69ac880d34"
+    },
+    "govt_lastturn.jsonl": {
+      "path": "mtrag-human/retrieval_tasks/govt/govt_lastturn.jsonl",
+      "sha256": "d24b26f4488f3416a84db8bb150b01095d0894b4274e3750f193ab4c38b09a75"
+    },
+    "govt_rewrite.jsonl": {
+      "path": "mtrag-human/retrieval_tasks/govt/govt_rewrite.jsonl",
+      "sha256": "d84cf9f1598875a5cd28616a6648155948072c27363a31c85a51050cf4078835"
+    },
+    "generation-reference.jsonl": {
+      "path": "mtrag-human/generation_tasks/reference.jsonl",
+      "sha256": "b3dde4076f9f692a99513e424a0a39f57591dbe45600a4c1017aaa7a7edcfaac"
+    },
+    "upstream-license": {
+      "path": "LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    }
+  }
+}

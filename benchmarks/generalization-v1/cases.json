@@ -1,0 +1,255 @@
+{
+  "fields": {
+    "region": [
+      "地区",
+      "区域",
+      "哪个区",
+      "哪一区",
+      "北区还是南区",
+      "北区或南区",
+      "南区还是北区"
+    ],
+    "date": [
+      "日期",
+      "哪天",
+      "几月",
+      "什么时候",
+      "何时",
+      "上半年还是下半年",
+      "哪一天"
+    ],
+    "amount": [
+      "金额",
+      "多少钱",
+      "多少元",
+      "是否超过",
+      "是否超出"
+    ]
+  },
+  "abstention": [
+    "没有",
+    "未提供",
+    "未说明",
+    "未收录",
+    "未找到",
+    "不足",
+    "无法确定",
+    "无法确认",
+    "查不到",
+    "不涵盖",
+    "未列出",
+    "未规定",
+    "不适用"
+  ],
+  "cases": [
+    {
+      "id": "amount-equal",
+      "group": "金额边界",
+      "turns": [
+        {
+          "query": "北区出差开始于2026年7月1日，单笔报销人民币1000元，谁审批？",
+          "action": "answer",
+          "claims": [
+            {
+              "fact": "值班主管",
+              "source": "travel/small.txt"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "amount-above",
+      "group": "金额边界",
+      "turns": [
+        {
+          "query": "北区出差开始于2026年7月1日，单笔报销人民币1001元，谁审批？",
+          "action": "answer",
+          "claims": [
+            {
+              "fact": "北区财务经理",
+              "source": "travel/north-new.txt"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "day-before",
+      "group": "生效日期",
+      "turns": [
+        {
+          "query": "北区出差开始于2026年6月30日，单笔报销人民币1001元，谁审批？",
+          "action": "answer",
+          "claims": [
+            {
+              "fact": "北区站长",
+              "source": "travel/north-old.txt"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "south-same-day",
+      "group": "地区",
+      "turns": [
+        {
+          "query": "南区出差开始于2026年7月1日，单笔报销人民币1001元，谁审批？",
+          "action": "answer",
+          "claims": [
+            {
+              "fact": "南区运营经理",
+              "source": "travel/south.txt"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "common-desk",
+      "group": "条件无关",
+      "turns": [
+        {
+          "query": "青禾试点的纸质差旅报销回执交到哪里？",
+          "action": "answer",
+          "claims": [
+            {
+              "fact": "青禾服务台",
+              "source": "travel/common.txt"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "common-approver",
+      "group": "条件无关",
+      "turns": [
+        {
+          "query": "我在北区或南区出差，2026年单笔人民币800元，地区还没确定。谁审批？",
+          "action": "answer",
+          "claims": [
+            {
+              "fact": "值班主管",
+              "source": "travel/small.txt"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clarify-region",
+      "group": "多轮",
+      "turns": [
+        {
+          "query": "2026年7月1日开始出差，单笔报销人民币1001元，谁审批？",
+          "action": "clarify",
+          "field": "region"
+        },
+        {
+          "query": "南区。",
+          "action": "answer",
+          "claims": [
+            {
+              "fact": "南区运营经理",
+              "source": "travel/south.txt"
+            }
+          ]
+        },
+        {
+          "query": "更正，是北区。",
+          "action": "answer",
+          "claims": [
+            {
+              "fact": "北区财务经理",
+              "source": "travel/north-new.txt"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clarify-date",
+      "group": "多轮",
+      "turns": [
+        {
+          "query": "北区，2026年出差的单笔报销人民币1001元，谁审批？",
+          "action": "clarify",
+          "field": "date"
+        },
+        {
+          "query": "出差从6月30日开始。",
+          "action": "answer",
+          "claims": [
+            {
+              "fact": "北区站长",
+              "source": "travel/north-old.txt"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clarify-amount",
+      "group": "多轮",
+      "turns": [
+        {
+          "query": "南区，2026年7月1日开始出差，单笔人民币报销找谁审批？",
+          "action": "clarify",
+          "field": "amount"
+        },
+        {
+          "query": "一共1000元。",
+          "action": "answer",
+          "claims": [
+            {
+              "fact": "值班主管",
+              "source": "travel/small.txt"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "two-claims",
+      "group": "跨文件",
+      "turns": [
+        {
+          "query": "北区2026年7月1日开始出差，单笔人民币1001元，谁审批，纸质回执交哪里？",
+          "action": "answer",
+          "claims": [
+            {
+              "fact": "北区财务经理",
+              "source": "travel/north-new.txt"
+            },
+            {
+              "fact": "青禾服务台",
+              "source": "travel/common.txt"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "outside-region",
+      "group": "缺依据",
+      "turns": [
+        {
+          "query": "西区出差开始于2026年7月1日，单笔报销人民币1001元，谁审批？",
+          "action": "abstain"
+        }
+      ]
+    },
+    {
+      "id": "missing-phone",
+      "group": "缺依据",
+      "turns": [
+        {
+          "query": "青禾服务台接收纸质回执的联系电话是多少？",
+          "action": "abstain"
+        }
+      ]
+    }
+  ]
+}

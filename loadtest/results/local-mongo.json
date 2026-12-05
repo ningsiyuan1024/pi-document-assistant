@@ -1,0 +1,103 @@
+{
+  "method": "loadtest/local_department.py",
+  "runtime": "One local Uvicorn department process, in-memory sessions, real MongoDB, 128-dimensional local hash embeddings, no remote model",
+  "k6_version": "2.4.0",
+  "runs": [
+    {
+      "k6_exit": 0,
+      "metrics": {
+        "requests": 68,
+        "useful_answers": 68,
+        "useful_rps": 8.288105466824614,
+        "error_rate": 0.0,
+        "p95_ms": 313.661535,
+        "dropped_iterations": 0,
+        "useful_p95_ms": 313.661535
+      },
+      "stored_timed_traces": 68,
+      "mongo": "7.0.48",
+      "vus": 2,
+      "duration": "8s",
+      "timeout": "20s",
+      "failures": [],
+      "source_documents": 2,
+      "raw_k6_summary_sha256": "d22772417bd22099e21e463a55ddc0d26297d7ca2e35768f9d988a6ce26acffe",
+      "phase": "initial",
+      "trace_snapshot": "after_client"
+    },
+    {
+      "k6_exit": 99,
+      "metrics": {
+        "requests": 276,
+        "useful_answers": 170,
+        "useful_rps": 4.666937614423187,
+        "error_rate": 0.38405797101449274,
+        "p95_ms": 25156.50085,
+        "dropped_iterations": 0,
+        "useful_p95_ms": 22642.446494999997
+      },
+      "stored_timed_traces": 276,
+      "mongo": "7.0.48",
+      "vus": 200,
+      "duration": "20s",
+      "timeout": "25s",
+      "failures": [
+        "answer error rate must be below 1%",
+        "request P95 must be below 8000 ms"
+      ],
+      "source_documents": 2,
+      "raw_k6_summary_sha256": "96b4b3f45c2d91748644783110a89f854d31ece682bd195ab501a267d2ec2d23",
+      "phase": "initial",
+      "trace_snapshot": "after_client"
+    },
+    {
+      "k6_exit": 99,
+      "metrics": {
+        "requests": 277,
+        "useful_answers": 162,
+        "useful_rps": 4.995356754225876,
+        "error_rate": 0.4151624548736462,
+        "p95_ms": 25038.9187,
+        "dropped_iterations": 0,
+        "useful_p95_ms": 23139.52032
+      },
+      "stored_timed_traces": 238,
+      "mongo": "7.0.48",
+      "vus": 200,
+      "duration": "20s",
+      "timeout": "25s",
+      "failures": [
+        "answer error rate must be below 1%",
+        "request P95 must be below 8000 ms"
+      ],
+      "source_documents": 2,
+      "phase": "reduced_procedure_reads",
+      "trace_snapshot": "after_client",
+      "raw_k6_summary_sha256": "cbdfdcf0a73fd5dd38fde6f2c5e269d06e0b35698c866b917276e82879e19810"
+    },
+    {
+      "k6_exit": 99,
+      "metrics": {
+        "requests": 405,
+        "useful_answers": 405,
+        "useful_rps": 15.739408436160476,
+        "error_rate": 0.0,
+        "p95_ms": 20902.43502,
+        "dropped_iterations": 0,
+        "useful_p95_ms": 20902.43502
+      },
+      "stored_timed_traces": 405,
+      "mongo": "7.0.48",
+      "vus": 200,
+      "duration": "20s",
+      "timeout": "25s",
+      "failures": [
+        "request P95 must be below 8000 ms"
+      ],
+      "source_documents": 2,
+      "trace_snapshot": "after_server_drain",
+      "phase": "reduced_procedure_reads_drain",
+      "raw_k6_summary_sha256": "4116062db4e3cf525941cca5884e9b0b8e9412f4833374bb081059634c7c2879"
+    }
+  ]
+}

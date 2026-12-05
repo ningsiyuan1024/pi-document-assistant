@@ -1,0 +1,966 @@
+{
+  "run": "full",
+  "upstream_revision": "e0970de1b1207c2a9506adf238e6e1a22037e38a",
+  "bm25_file_sha256": "09b2a1201afca33bc3cc089aa6d99c426dbc27420c89d1a5768a46c52f144992",
+  "runtime": {
+    "python": "3.12.10",
+    "jieba": "0.42.1"
+  },
+  "corpus": {
+    "documents_in_document_archive": 7661,
+    "documents_represented_by_passages": 7661,
+    "source_documents_without_passages": 0,
+    "passages_in_passage_archive": 49607,
+    "passages_in_BM25_index": 49607,
+    "documents_in_BM25_index": 7661
+  },
+  "qrels": {
+    "rows": 521,
+    "grades": {
+      "1": 521
+    },
+    "queries_with_positive_labels": 201,
+    "unique_positive_passages": 407
+  },
+  "source_govt_tasks_by_answerability": {
+    "ANSWERABLE": 177,
+    "CONVERSATIONAL": 1,
+    "PARTIAL": 24,
+    "UNANSWERABLE": 12
+  },
+  "indexed_title_field": "source_name",
+  "queries_evaluated_per_variant": 201,
+  "queries_with_different_text": 153,
+  "empty_query_matches": 0,
+  "out_of_vocabulary_query_matches": 0,
+  "ibm_rewrite_change": {
+    "first_passage_rank": {
+      "improved": 75,
+      "unchanged": 74,
+      "worsened": 52,
+      "gained_top_10": 31,
+      "lost_top_10": 8
+    },
+    "first_document_rank": {
+      "improved": 71,
+      "unchanged": 89,
+      "worsened": 41,
+      "gained_top_10": 35,
+      "lost_top_10": 10
+    }
+  },
+  "variants": {
+    "last_turn": {
+      "passage": {
+        "queries": 201,
+        "positive_labels": 521,
+        "queries_with_no_ranked_label": 4,
+        "mrr": 0.301286,
+        "mrr_at_10": 0.291799,
+        "at_1": {
+          "queries_with_hit": 43,
+          "positive_labels_retrieved": 43,
+          "hit_rate": 0.21393,
+          "macro_recall": 0.097347
+        },
+        "at_5": {
+          "queries_with_hit": 77,
+          "positive_labels_retrieved": 123,
+          "hit_rate": 0.383085,
+          "macro_recall": 0.249502
+        },
+        "at_10": {
+          "queries_with_hit": 95,
+          "positive_labels_retrieved": 160,
+          "hit_rate": 0.472637,
+          "macro_recall": 0.327695
+        },
+        "at_20": {
+          "queries_with_hit": 113,
+          "positive_labels_retrieved": 194,
+          "hit_rate": 0.562189,
+          "macro_recall": 0.394417
+        },
+        "at_100": {
+          "queries_with_hit": 132,
+          "positive_labels_retrieved": 285,
+          "hit_rate": 0.656716,
+          "macro_recall": 0.547678
+        }
+      },
+      "document": {
+        "queries": 201,
+        "positive_labels": 370,
+        "queries_with_no_ranked_label": 2,
+        "mrr": 0.406876,
+        "mrr_at_10": 0.396723,
+        "at_1": {
+          "queries_with_hit": 63,
+          "positive_labels_retrieved": 63,
+          "hit_rate": 0.313433,
+          "macro_recall": 0.23209
+        },
+        "at_5": {
+          "queries_with_hit": 104,
+          "positive_labels_retrieved": 127,
+          "hit_rate": 0.517413,
+          "macro_recall": 0.408126
+        },
+        "at_10": {
+          "queries_with_hit": 117,
+          "positive_labels_retrieved": 154,
+          "hit_rate": 0.58209,
+          "macro_recall": 0.485158
+        },
+        "at_20": {
+          "queries_with_hit": 138,
+          "positive_labels_retrieved": 186,
+          "hit_rate": 0.686567,
+          "macro_recall": 0.572886
+        },
+        "at_100": {
+          "queries_with_hit": 155,
+          "positive_labels_retrieved": 247,
+          "hit_rate": 0.771144,
+          "macro_recall": 0.702073
+        }
+      },
+      "passage_by_turn": {
+        "first_turn": {
+          "queries": 25,
+          "positive_labels": 54,
+          "queries_with_no_ranked_label": 0,
+          "mrr": 0.478843,
+          "mrr_at_10": 0.470476,
+          "at_1": {
+            "queries_with_hit": 9,
+            "positive_labels_retrieved": 9,
+            "hit_rate": 0.36,
+            "macro_recall": 0.22
+          },
+          "at_5": {
+            "queries_with_hit": 14,
+            "positive_labels_retrieved": 22,
+            "hit_rate": 0.56,
+            "macro_recall": 0.430667
+          },
+          "at_10": {
+            "queries_with_hit": 17,
+            "positive_labels_retrieved": 28,
+            "hit_rate": 0.68,
+            "macro_recall": 0.552
+          },
+          "at_20": {
+            "queries_with_hit": 19,
+            "positive_labels_retrieved": 31,
+            "hit_rate": 0.76,
+            "macro_recall": 0.64
+          },
+          "at_100": {
+            "queries_with_hit": 21,
+            "positive_labels_retrieved": 38,
+            "hit_rate": 0.84,
+            "macro_recall": 0.746667
+          }
+        },
+        "follow_up": {
+          "queries": 176,
+          "positive_labels": 467,
+          "queries_with_no_ranked_label": 4,
+          "mrr": 0.276065,
+          "mrr_at_10": 0.266419,
+          "at_1": {
+            "queries_with_hit": 34,
+            "positive_labels_retrieved": 34,
+            "hit_rate": 0.193182,
+            "macro_recall": 0.079924
+          },
+          "at_5": {
+            "queries_with_hit": 63,
+            "positive_labels_retrieved": 101,
+            "hit_rate": 0.357955,
+            "macro_recall": 0.223769
+          },
+          "at_10": {
+            "queries_with_hit": 78,
+            "positive_labels_retrieved": 132,
+            "hit_rate": 0.443182,
+            "macro_recall": 0.295833
+          },
+          "at_20": {
+            "queries_with_hit": 94,
+            "positive_labels_retrieved": 163,
+            "hit_rate": 0.534091,
+            "macro_recall": 0.359533
+          },
+          "at_100": {
+            "queries_with_hit": 111,
+            "positive_labels_retrieved": 247,
+            "hit_rate": 0.630682,
+            "macro_recall": 0.519413
+          }
+        }
+      },
+      "passage_by_answerability": {
+        "ANSWERABLE": {
+          "queries": 177,
+          "positive_labels": 468,
+          "queries_with_no_ranked_label": 3,
+          "mrr": 0.304635,
+          "mrr_at_10": 0.295012,
+          "at_1": {
+            "queries_with_hit": 37,
+            "positive_labels_retrieved": 37,
+            "hit_rate": 0.20904,
+            "macro_recall": 0.09548
+          },
+          "at_5": {
+            "queries_with_hit": 71,
+            "positive_labels_retrieved": 113,
+            "hit_rate": 0.40113,
+            "macro_recall": 0.25791
+          },
+          "at_10": {
+            "queries_with_hit": 86,
+            "positive_labels_retrieved": 147,
+            "hit_rate": 0.485876,
+            "macro_recall": 0.339642
+          },
+          "at_20": {
+            "queries_with_hit": 102,
+            "positive_labels_retrieved": 177,
+            "hit_rate": 0.576271,
+            "macro_recall": 0.402228
+          },
+          "at_100": {
+            "queries_with_hit": 119,
+            "positive_labels_retrieved": 265,
+            "hit_rate": 0.672316,
+            "macro_recall": 0.566855
+          }
+        },
+        "PARTIAL": {
+          "queries": 24,
+          "positive_labels": 53,
+          "queries_with_no_ranked_label": 1,
+          "mrr": 0.276585,
+          "mrr_at_10": 0.268105,
+          "at_1": {
+            "queries_with_hit": 6,
+            "positive_labels_retrieved": 6,
+            "hit_rate": 0.25,
+            "macro_recall": 0.111111
+          },
+          "at_5": {
+            "queries_with_hit": 6,
+            "positive_labels_retrieved": 10,
+            "hit_rate": 0.25,
+            "macro_recall": 0.1875
+          },
+          "at_10": {
+            "queries_with_hit": 9,
+            "positive_labels_retrieved": 13,
+            "hit_rate": 0.375,
+            "macro_recall": 0.239583
+          },
+          "at_20": {
+            "queries_with_hit": 11,
+            "positive_labels_retrieved": 17,
+            "hit_rate": 0.458333,
+            "macro_recall": 0.336806
+          },
+          "at_100": {
+            "queries_with_hit": 13,
+            "positive_labels_retrieved": 20,
+            "hit_rate": 0.541667,
+            "macro_recall": 0.40625
+          }
+        }
+      }
+    },
+    "last_turn_rotated": {
+      "passage": {
+        "queries": 201,
+        "positive_labels": 521,
+        "queries_with_no_ranked_label": 17,
+        "mrr": 0.001458,
+        "mrr_at_10": 0.0,
+        "at_1": {
+          "queries_with_hit": 0,
+          "positive_labels_retrieved": 0,
+          "hit_rate": 0.0,
+          "macro_recall": 0.0
+        },
+        "at_5": {
+          "queries_with_hit": 0,
+          "positive_labels_retrieved": 0,
+          "hit_rate": 0.0,
+          "macro_recall": 0.0
+        },
+        "at_10": {
+          "queries_with_hit": 0,
+          "positive_labels_retrieved": 0,
+          "hit_rate": 0.0,
+          "macro_recall": 0.0
+        },
+        "at_20": {
+          "queries_with_hit": 1,
+          "positive_labels_retrieved": 1,
+          "hit_rate": 0.004975,
+          "macro_recall": 0.004975
+        },
+        "at_100": {
+          "queries_with_hit": 5,
+          "positive_labels_retrieved": 6,
+          "hit_rate": 0.024876,
+          "macro_recall": 0.011774
+        }
+      },
+      "document": {
+        "queries": 201,
+        "positive_labels": 370,
+        "queries_with_no_ranked_label": 14,
+        "mrr": 0.009472,
+        "mrr_at_10": 0.006025,
+        "at_1": {
+          "queries_with_hit": 1,
+          "positive_labels_retrieved": 1,
+          "hit_rate": 0.004975,
+          "macro_recall": 0.004975
+        },
+        "at_5": {
+          "queries_with_hit": 1,
+          "positive_labels_retrieved": 1,
+          "hit_rate": 0.004975,
+          "macro_recall": 0.004975
+        },
+        "at_10": {
+          "queries_with_hit": 3,
+          "positive_labels_retrieved": 3,
+          "hit_rate": 0.014925,
+          "macro_recall": 0.012438
+        },
+        "at_20": {
+          "queries_with_hit": 4,
+          "positive_labels_retrieved": 4,
+          "hit_rate": 0.0199,
+          "macro_recall": 0.014925
+        },
+        "at_100": {
+          "queries_with_hit": 18,
+          "positive_labels_retrieved": 21,
+          "hit_rate": 0.089552,
+          "macro_recall": 0.053483
+        }
+      },
+      "passage_by_turn": {
+        "first_turn": {
+          "queries": 25,
+          "positive_labels": 54,
+          "queries_with_no_ranked_label": 0,
+          "mrr": 0.000928,
+          "mrr_at_10": 0.0,
+          "at_1": {
+            "queries_with_hit": 0,
+            "positive_labels_retrieved": 0,
+            "hit_rate": 0.0,
+            "macro_recall": 0.0
+          },
+          "at_5": {
+            "queries_with_hit": 0,
+            "positive_labels_retrieved": 0,
+            "hit_rate": 0.0,
+            "macro_recall": 0.0
+          },
+          "at_10": {
+            "queries_with_hit": 0,
+            "positive_labels_retrieved": 0,
+            "hit_rate": 0.0,
+            "macro_recall": 0.0
+          },
+          "at_20": {
+            "queries_with_hit": 0,
+            "positive_labels_retrieved": 0,
+            "hit_rate": 0.0,
+            "macro_recall": 0.0
+          },
+          "at_100": {
+            "queries_with_hit": 0,
+            "positive_labels_retrieved": 0,
+            "hit_rate": 0.0,
+            "macro_recall": 0.0
+          }
+        },
+        "follow_up": {
+          "queries": 176,
+          "positive_labels": 467,
+          "queries_with_no_ranked_label": 17,
+          "mrr": 0.001533,
+          "mrr_at_10": 0.0,
+          "at_1": {
+            "queries_with_hit": 0,
+            "positive_labels_retrieved": 0,
+            "hit_rate": 0.0,
+            "macro_recall": 0.0
+          },
+          "at_5": {
+            "queries_with_hit": 0,
+            "positive_labels_retrieved": 0,
+            "hit_rate": 0.0,
+            "macro_recall": 0.0
+          },
+          "at_10": {
+            "queries_with_hit": 0,
+            "positive_labels_retrieved": 0,
+            "hit_rate": 0.0,
+            "macro_recall": 0.0
+          },
+          "at_20": {
+            "queries_with_hit": 1,
+            "positive_labels_retrieved": 1,
+            "hit_rate": 0.005682,
+            "macro_recall": 0.005682
+          },
+          "at_100": {
+            "queries_with_hit": 5,
+            "positive_labels_retrieved": 6,
+            "hit_rate": 0.028409,
+            "macro_recall": 0.013447
+          }
+        }
+      },
+      "passage_by_answerability": {
+        "ANSWERABLE": {
+          "queries": 177,
+          "positive_labels": 468,
+          "queries_with_no_ranked_label": 17,
+          "mrr": 0.001575,
+          "mrr_at_10": 0.0,
+          "at_1": {
+            "queries_with_hit": 0,
+            "positive_labels_retrieved": 0,
+            "hit_rate": 0.0,
+            "macro_recall": 0.0
+          },
+          "at_5": {
+            "queries_with_hit": 0,
+            "positive_labels_retrieved": 0,
+            "hit_rate": 0.0,
+            "macro_recall": 0.0
+          },
+          "at_10": {
+            "queries_with_hit": 0,
+            "positive_labels_retrieved": 0,
+            "hit_rate": 0.0,
+            "macro_recall": 0.0
+          },
+          "at_20": {
+            "queries_with_hit": 1,
+            "positive_labels_retrieved": 1,
+            "hit_rate": 0.00565,
+            "macro_recall": 0.00565
+          },
+          "at_100": {
+            "queries_with_hit": 5,
+            "positive_labels_retrieved": 6,
+            "hit_rate": 0.028249,
+            "macro_recall": 0.013371
+          }
+        },
+        "PARTIAL": {
+          "queries": 24,
+          "positive_labels": 53,
+          "queries_with_no_ranked_label": 0,
+          "mrr": 0.000592,
+          "mrr_at_10": 0.0,
+          "at_1": {
+            "queries_with_hit": 0,
+            "positive_labels_retrieved": 0,
+            "hit_rate": 0.0,
+            "macro_recall": 0.0
+          },
+          "at_5": {
+            "queries_with_hit": 0,
+            "positive_labels_retrieved": 0,
+            "hit_rate": 0.0,
+            "macro_recall": 0.0
+          },
+          "at_10": {
+            "queries_with_hit": 0,
+            "positive_labels_retrieved": 0,
+            "hit_rate": 0.0,
+            "macro_recall": 0.0
+          },
+          "at_20": {
+            "queries_with_hit": 0,
+            "positive_labels_retrieved": 0,
+            "hit_rate": 0.0,
+            "macro_recall": 0.0
+          },
+          "at_100": {
+            "queries_with_hit": 0,
+            "positive_labels_retrieved": 0,
+            "hit_rate": 0.0,
+            "macro_recall": 0.0
+          }
+        }
+      }
+    },
+    "ibm_rewrite": {
+      "passage": {
+        "queries": 201,
+        "positive_labels": 521,
+        "queries_with_no_ranked_label": 1,
+        "mrr": 0.358382,
+        "mrr_at_10": 0.349106,
+        "at_1": {
+          "queries_with_hit": 53,
+          "positive_labels_retrieved": 53,
+          "hit_rate": 0.263682,
+          "macro_recall": 0.123051
+        },
+        "at_5": {
+          "queries_with_hit": 91,
+          "positive_labels_retrieved": 144,
+          "hit_rate": 0.452736,
+          "macro_recall": 0.303897
+        },
+        "at_10": {
+          "queries_with_hit": 118,
+          "positive_labels_retrieved": 199,
+          "hit_rate": 0.587065,
+          "macro_recall": 0.411692
+        },
+        "at_20": {
+          "queries_with_hit": 133,
+          "positive_labels_retrieved": 243,
+          "hit_rate": 0.661692,
+          "macro_recall": 0.499046
+        },
+        "at_100": {
+          "queries_with_hit": 161,
+          "positive_labels_retrieved": 343,
+          "hit_rate": 0.800995,
+          "macro_recall": 0.680763
+        }
+      },
+      "document": {
+        "queries": 201,
+        "positive_labels": 370,
+        "queries_with_no_ranked_label": 1,
+        "mrr": 0.501894,
+        "mrr_at_10": 0.492405,
+        "at_1": {
+          "queries_with_hit": 79,
+          "positive_labels_retrieved": 79,
+          "hit_rate": 0.393035,
+          "macro_recall": 0.295771
+        },
+        "at_5": {
+          "queries_with_hit": 127,
+          "positive_labels_retrieved": 159,
+          "hit_rate": 0.631841,
+          "macro_recall": 0.511774
+        },
+        "at_10": {
+          "queries_with_hit": 142,
+          "positive_labels_retrieved": 189,
+          "hit_rate": 0.706468,
+          "macro_recall": 0.595522
+        },
+        "at_20": {
+          "queries_with_hit": 161,
+          "positive_labels_retrieved": 228,
+          "hit_rate": 0.800995,
+          "macro_recall": 0.695025
+        },
+        "at_100": {
+          "queries_with_hit": 177,
+          "positive_labels_retrieved": 282,
+          "hit_rate": 0.880597,
+          "macro_recall": 0.822554
+        }
+      },
+      "passage_by_turn": {
+        "first_turn": {
+          "queries": 25,
+          "positive_labels": 54,
+          "queries_with_no_ranked_label": 0,
+          "mrr": 0.478843,
+          "mrr_at_10": 0.470476,
+          "at_1": {
+            "queries_with_hit": 9,
+            "positive_labels_retrieved": 9,
+            "hit_rate": 0.36,
+            "macro_recall": 0.22
+          },
+          "at_5": {
+            "queries_with_hit": 14,
+            "positive_labels_retrieved": 22,
+            "hit_rate": 0.56,
+            "macro_recall": 0.430667
+          },
+          "at_10": {
+            "queries_with_hit": 17,
+            "positive_labels_retrieved": 28,
+            "hit_rate": 0.68,
+            "macro_recall": 0.552
+          },
+          "at_20": {
+            "queries_with_hit": 19,
+            "positive_labels_retrieved": 31,
+            "hit_rate": 0.76,
+            "macro_recall": 0.64
+          },
+          "at_100": {
+            "queries_with_hit": 21,
+            "positive_labels_retrieved": 38,
+            "hit_rate": 0.84,
+            "macro_recall": 0.746667
+          }
+        },
+        "follow_up": {
+          "queries": 176,
+          "positive_labels": 467,
+          "queries_with_no_ranked_label": 1,
+          "mrr": 0.341271,
+          "mrr_at_10": 0.331866,
+          "at_1": {
+            "queries_with_hit": 44,
+            "positive_labels_retrieved": 44,
+            "hit_rate": 0.25,
+            "macro_recall": 0.10928
+          },
+          "at_5": {
+            "queries_with_hit": 77,
+            "positive_labels_retrieved": 122,
+            "hit_rate": 0.4375,
+            "macro_recall": 0.28589
+          },
+          "at_10": {
+            "queries_with_hit": 101,
+            "positive_labels_retrieved": 171,
+            "hit_rate": 0.573864,
+            "macro_recall": 0.391761
+          },
+          "at_20": {
+            "queries_with_hit": 114,
+            "positive_labels_retrieved": 212,
+            "hit_rate": 0.647727,
+            "macro_recall": 0.479025
+          },
+          "at_100": {
+            "queries_with_hit": 140,
+            "positive_labels_retrieved": 305,
+            "hit_rate": 0.795455,
+            "macro_recall": 0.671402
+          }
+        }
+      },
+      "passage_by_answerability": {
+        "ANSWERABLE": {
+          "queries": 177,
+          "positive_labels": 468,
+          "queries_with_no_ranked_label": 0,
+          "mrr": 0.349944,
+          "mrr_at_10": 0.34018,
+          "at_1": {
+            "queries_with_hit": 44,
+            "positive_labels_retrieved": 44,
+            "hit_rate": 0.248588,
+            "macro_recall": 0.117137
+          },
+          "at_5": {
+            "queries_with_hit": 81,
+            "positive_labels_retrieved": 125,
+            "hit_rate": 0.457627,
+            "macro_recall": 0.299906
+          },
+          "at_10": {
+            "queries_with_hit": 105,
+            "positive_labels_retrieved": 176,
+            "hit_rate": 0.59322,
+            "macro_recall": 0.414313
+          },
+          "at_20": {
+            "queries_with_hit": 119,
+            "positive_labels_retrieved": 217,
+            "hit_rate": 0.672316,
+            "macro_recall": 0.504096
+          },
+          "at_100": {
+            "queries_with_hit": 144,
+            "positive_labels_retrieved": 309,
+            "hit_rate": 0.813559,
+            "macro_recall": 0.69162
+          }
+        },
+        "PARTIAL": {
+          "queries": 24,
+          "positive_labels": 53,
+          "queries_with_no_ranked_label": 1,
+          "mrr": 0.420614,
+          "mrr_at_10": 0.414931,
+          "at_1": {
+            "queries_with_hit": 9,
+            "positive_labels_retrieved": 9,
+            "hit_rate": 0.375,
+            "macro_recall": 0.166667
+          },
+          "at_5": {
+            "queries_with_hit": 10,
+            "positive_labels_retrieved": 19,
+            "hit_rate": 0.416667,
+            "macro_recall": 0.333333
+          },
+          "at_10": {
+            "queries_with_hit": 13,
+            "positive_labels_retrieved": 23,
+            "hit_rate": 0.541667,
+            "macro_recall": 0.392361
+          },
+          "at_20": {
+            "queries_with_hit": 14,
+            "positive_labels_retrieved": 26,
+            "hit_rate": 0.583333,
+            "macro_recall": 0.461806
+          },
+          "at_100": {
+            "queries_with_hit": 17,
+            "positive_labels_retrieved": 34,
+            "hit_rate": 0.708333,
+            "macro_recall": 0.600694
+          }
+        }
+      }
+    },
+    "ibm_rewrite_rotated": {
+      "passage": {
+        "queries": 201,
+        "positive_labels": 521,
+        "queries_with_no_ranked_label": 2,
+        "mrr": 0.001588,
+        "mrr_at_10": 0.0,
+        "at_1": {
+          "queries_with_hit": 0,
+          "positive_labels_retrieved": 0,
+          "hit_rate": 0.0,
+          "macro_recall": 0.0
+        },
+        "at_5": {
+          "queries_with_hit": 0,
+          "positive_labels_retrieved": 0,
+          "hit_rate": 0.0,
+          "macro_recall": 0.0
+        },
+        "at_10": {
+          "queries_with_hit": 0,
+          "positive_labels_retrieved": 0,
+          "hit_rate": 0.0,
+          "macro_recall": 0.0
+        },
+        "at_20": {
+          "queries_with_hit": 2,
+          "positive_labels_retrieved": 2,
+          "hit_rate": 0.00995,
+          "macro_recall": 0.005804
+        },
+        "at_100": {
+          "queries_with_hit": 4,
+          "positive_labels_retrieved": 4,
+          "hit_rate": 0.0199,
+          "macro_recall": 0.008458
+        }
+      },
+      "document": {
+        "queries": 201,
+        "positive_labels": 370,
+        "queries_with_no_ranked_label": 0,
+        "mrr": 0.005731,
+        "mrr_at_10": 0.002294,
+        "at_1": {
+          "queries_with_hit": 0,
+          "positive_labels_retrieved": 0,
+          "hit_rate": 0.0,
+          "macro_recall": 0.0
+        },
+        "at_5": {
+          "queries_with_hit": 1,
+          "positive_labels_retrieved": 1,
+          "hit_rate": 0.004975,
+          "macro_recall": 0.001658
+        },
+        "at_10": {
+          "queries_with_hit": 3,
+          "positive_labels_retrieved": 3,
+          "hit_rate": 0.014925,
+          "macro_recall": 0.009121
+        },
+        "at_20": {
+          "queries_with_hit": 4,
+          "positive_labels_retrieved": 4,
+          "hit_rate": 0.0199,
+          "macro_recall": 0.014096
+        },
+        "at_100": {
+          "queries_with_hit": 19,
+          "positive_labels_retrieved": 20,
+          "hit_rate": 0.094527,
+          "macro_recall": 0.05597
+        }
+      },
+      "passage_by_turn": {
+        "first_turn": {
+          "queries": 25,
+          "positive_labels": 54,
+          "queries_with_no_ranked_label": 0,
+          "mrr": 0.001112,
+          "mrr_at_10": 0.0,
+          "at_1": {
+            "queries_with_hit": 0,
+            "positive_labels_retrieved": 0,
+            "hit_rate": 0.0,
+            "macro_recall": 0.0
+          },
+          "at_5": {
+            "queries_with_hit": 0,
+            "positive_labels_retrieved": 0,
+            "hit_rate": 0.0,
+            "macro_recall": 0.0
+          },
+          "at_10": {
+            "queries_with_hit": 0,
+            "positive_labels_retrieved": 0,
+            "hit_rate": 0.0,
+            "macro_recall": 0.0
+          },
+          "at_20": {
+            "queries_with_hit": 0,
+            "positive_labels_retrieved": 0,
+            "hit_rate": 0.0,
+            "macro_recall": 0.0
+          },
+          "at_100": {
+            "queries_with_hit": 0,
+            "positive_labels_retrieved": 0,
+            "hit_rate": 0.0,
+            "macro_recall": 0.0
+          }
+        },
+        "follow_up": {
+          "queries": 176,
+          "positive_labels": 467,
+          "queries_with_no_ranked_label": 2,
+          "mrr": 0.001656,
+          "mrr_at_10": 0.0,
+          "at_1": {
+            "queries_with_hit": 0,
+            "positive_labels_retrieved": 0,
+            "hit_rate": 0.0,
+            "macro_recall": 0.0
+          },
+          "at_5": {
+            "queries_with_hit": 0,
+            "positive_labels_retrieved": 0,
+            "hit_rate": 0.0,
+            "macro_recall": 0.0
+          },
+          "at_10": {
+            "queries_with_hit": 0,
+            "positive_labels_retrieved": 0,
+            "hit_rate": 0.0,
+            "macro_recall": 0.0
+          },
+          "at_20": {
+            "queries_with_hit": 2,
+            "positive_labels_retrieved": 2,
+            "hit_rate": 0.011364,
+            "macro_recall": 0.006629
+          },
+          "at_100": {
+            "queries_with_hit": 4,
+            "positive_labels_retrieved": 4,
+            "hit_rate": 0.022727,
+            "macro_recall": 0.009659
+          }
+        }
+      },
+      "passage_by_answerability": {
+        "ANSWERABLE": {
+          "queries": 177,
+          "positive_labels": 468,
+          "queries_with_no_ranked_label": 2,
+          "mrr": 0.001727,
+          "mrr_at_10": 0.0,
+          "at_1": {
+            "queries_with_hit": 0,
+            "positive_labels_retrieved": 0,
+            "hit_rate": 0.0,
+            "macro_recall": 0.0
+          },
+          "at_5": {
+            "queries_with_hit": 0,
+            "positive_labels_retrieved": 0,
+            "hit_rate": 0.0,
+            "macro_recall": 0.0
+          },
+          "at_10": {
+            "queries_with_hit": 0,
+            "positive_labels_retrieved": 0,
+            "hit_rate": 0.0,
+            "macro_recall": 0.0
+          },
+          "at_20": {
+            "queries_with_hit": 2,
+            "positive_labels_retrieved": 2,
+            "hit_rate": 0.011299,
+            "macro_recall": 0.006591
+          },
+          "at_100": {
+            "queries_with_hit": 4,
+            "positive_labels_retrieved": 4,
+            "hit_rate": 0.022599,
+            "macro_recall": 0.009605
+          }
+        },
+        "PARTIAL": {
+          "queries": 24,
+          "positive_labels": 53,
+          "queries_with_no_ranked_label": 0,
+          "mrr": 0.000563,
+          "mrr_at_10": 0.0,
+          "at_1": {
+            "queries_with_hit": 0,
+            "positive_labels_retrieved": 0,
+            "hit_rate": 0.0,
+            "macro_recall": 0.0
+          },
+          "at_5": {
+            "queries_with_hit": 0,
+            "positive_labels_retrieved": 0,
+            "hit_rate": 0.0,
+            "macro_recall": 0.0
+          },
+          "at_10": {
+            "queries_with_hit": 0,
+            "positive_labels_retrieved": 0,
+            "hit_rate": 0.0,
+            "macro_recall": 0.0
+          },
+          "at_20": {
+            "queries_with_hit": 0,
+            "positive_labels_retrieved": 0,
+            "hit_rate": 0.0,
+            "macro_recall": 0.0
+          },
+          "at_100": {
+            "queries_with_hit": 0,
+            "positive_labels_retrieved": 0,
+            "hit_rate": 0.0,
+            "macro_recall": 0.0
+          }
+        }
+      }
+    }
+  }
+}

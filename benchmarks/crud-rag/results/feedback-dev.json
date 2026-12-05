@@ -1,0 +1,397 @@
+{
+  "partition": "dev",
+  "rule": {
+    "seeds": 1,
+    "weight": 0.35,
+    "dev_ranks_sha256": "d413bbfda5d810939735d7759764f85c0ee33f8d74e6e942092d26bba73e6335"
+  },
+  "strata": {
+    "1": {
+      "n": 0,
+      "before": 0,
+      "after": 0,
+      "gains": 0,
+      "losses": 0,
+      "before_sources": 0,
+      "after_sources": 0
+    },
+    "2": {
+      "n": 189,
+      "before": 45,
+      "after": 43,
+      "gains": 0,
+      "losses": 2,
+      "before_sources": 177,
+      "after_sources": 171
+    },
+    "3": {
+      "n": 188,
+      "before": 20,
+      "after": 22,
+      "gains": 2,
+      "losses": 0,
+      "before_sources": 228,
+      "after_sources": 234
+    }
+  },
+  "flips": [
+    [
+      "questanswer_2docs/619",
+      "losses"
+    ],
+    [
+      "questanswer_2docs/766",
+      "losses"
+    ],
+    [
+      "questanswer_3docs/182",
+      "gains"
+    ],
+    [
+      "questanswer_3docs/203",
+      "gains"
+    ]
+  ],
+  "dev_grid": [
+    {
+      "seeds": 1,
+      "weight": 0.0,
+      "strata": {
+        "1": {
+          "n": 0,
+          "before": 0,
+          "after": 0,
+          "gains": 0,
+          "losses": 0,
+          "before_sources": 0,
+          "after_sources": 0
+        },
+        "2": {
+          "n": 189,
+          "before": 45,
+          "after": 45,
+          "gains": 0,
+          "losses": 0,
+          "before_sources": 177,
+          "after_sources": 177
+        },
+        "3": {
+          "n": 188,
+          "before": 20,
+          "after": 20,
+          "gains": 0,
+          "losses": 0,
+          "before_sources": 228,
+          "after_sources": 228
+        }
+      },
+      "target": 0.17223910840932116
+    },
+    {
+      "seeds": 1,
+      "weight": 0.35,
+      "strata": {
+        "1": {
+          "n": 0,
+          "before": 0,
+          "after": 0,
+          "gains": 0,
+          "losses": 0,
+          "before_sources": 0,
+          "after_sources": 0
+        },
+        "2": {
+          "n": 189,
+          "before": 45,
+          "after": 43,
+          "gains": 0,
+          "losses": 2,
+          "before_sources": 177,
+          "after_sources": 171
+        },
+        "3": {
+          "n": 188,
+          "before": 20,
+          "after": 22,
+          "gains": 2,
+          "losses": 0,
+          "before_sources": 228,
+          "after_sources": 234
+        }
+      },
+      "target": 0.1722672520544861
+    },
+    {
+      "seeds": 2,
+      "weight": 0.35,
+      "strata": {
+        "1": {
+          "n": 0,
+          "before": 0,
+          "after": 0,
+          "gains": 0,
+          "losses": 0,
+          "before_sources": 0,
+          "after_sources": 0
+        },
+        "2": {
+          "n": 189,
+          "before": 45,
+          "after": 43,
+          "gains": 0,
+          "losses": 2,
+          "before_sources": 177,
+          "after_sources": 169
+        },
+        "3": {
+          "n": 188,
+          "before": 20,
+          "after": 21,
+          "gains": 1,
+          "losses": 0,
+          "before_sources": 228,
+          "after_sources": 236
+        }
+      },
+      "target": 0.169607677586401
+    },
+    {
+      "seeds": 3,
+      "weight": 0.35,
+      "strata": {
+        "1": {
+          "n": 0,
+          "before": 0,
+          "after": 0,
+          "gains": 0,
+          "losses": 0,
+          "before_sources": 0,
+          "after_sources": 0
+        },
+        "2": {
+          "n": 189,
+          "before": 45,
+          "after": 43,
+          "gains": 0,
+          "losses": 2,
+          "before_sources": 177,
+          "after_sources": 172
+        },
+        "3": {
+          "n": 188,
+          "before": 20,
+          "after": 21,
+          "gains": 1,
+          "losses": 0,
+          "before_sources": 228,
+          "after_sources": 236
+        }
+      },
+      "target": 0.169607677586401
+    },
+    {
+      "seeds": 1,
+      "weight": 0.7,
+      "strata": {
+        "1": {
+          "n": 0,
+          "before": 0,
+          "after": 0,
+          "gains": 0,
+          "losses": 0,
+          "before_sources": 0,
+          "after_sources": 0
+        },
+        "2": {
+          "n": 189,
+          "before": 45,
+          "after": 44,
+          "gains": 1,
+          "losses": 2,
+          "before_sources": 177,
+          "after_sources": 173
+        },
+        "3": {
+          "n": 188,
+          "before": 20,
+          "after": 21,
+          "gains": 1,
+          "losses": 0,
+          "before_sources": 228,
+          "after_sources": 233
+        }
+      },
+      "target": 0.1722531802319036
+    },
+    {
+      "seeds": 2,
+      "weight": 0.7,
+      "strata": {
+        "1": {
+          "n": 0,
+          "before": 0,
+          "after": 0,
+          "gains": 0,
+          "losses": 0,
+          "before_sources": 0,
+          "after_sources": 0
+        },
+        "2": {
+          "n": 189,
+          "before": 45,
+          "after": 43,
+          "gains": 1,
+          "losses": 3,
+          "before_sources": 177,
+          "after_sources": 171
+        },
+        "3": {
+          "n": 188,
+          "before": 20,
+          "after": 21,
+          "gains": 1,
+          "losses": 0,
+          "before_sources": 228,
+          "after_sources": 236
+        }
+      },
+      "target": 0.169607677586401
+    },
+    {
+      "seeds": 3,
+      "weight": 0.7,
+      "strata": {
+        "1": {
+          "n": 0,
+          "before": 0,
+          "after": 0,
+          "gains": 0,
+          "losses": 0,
+          "before_sources": 0,
+          "after_sources": 0
+        },
+        "2": {
+          "n": 189,
+          "before": 45,
+          "after": 44,
+          "gains": 1,
+          "losses": 2,
+          "before_sources": 177,
+          "after_sources": 173
+        },
+        "3": {
+          "n": 188,
+          "before": 20,
+          "after": 20,
+          "gains": 0,
+          "losses": 0,
+          "before_sources": 228,
+          "after_sources": 233
+        }
+      },
+      "target": 0.16959360576381852
+    },
+    {
+      "seeds": 1,
+      "weight": 1.2,
+      "strata": {
+        "1": {
+          "n": 0,
+          "before": 0,
+          "after": 0,
+          "gains": 0,
+          "losses": 0,
+          "before_sources": 0,
+          "after_sources": 0
+        },
+        "2": {
+          "n": 189,
+          "before": 45,
+          "after": 42,
+          "gains": 1,
+          "losses": 4,
+          "before_sources": 177,
+          "after_sources": 169
+        },
+        "3": {
+          "n": 188,
+          "before": 20,
+          "after": 19,
+          "gains": 1,
+          "losses": 2,
+          "before_sources": 228,
+          "after_sources": 232
+        }
+      },
+      "target": 0.16164302600472813
+    },
+    {
+      "seeds": 2,
+      "weight": 1.2,
+      "strata": {
+        "1": {
+          "n": 0,
+          "before": 0,
+          "after": 0,
+          "gains": 0,
+          "losses": 0,
+          "before_sources": 0,
+          "after_sources": 0
+        },
+        "2": {
+          "n": 189,
+          "before": 45,
+          "after": 43,
+          "gains": 2,
+          "losses": 4,
+          "before_sources": 177,
+          "after_sources": 172
+        },
+        "3": {
+          "n": 188,
+          "before": 20,
+          "after": 19,
+          "gains": 1,
+          "losses": 2,
+          "before_sources": 228,
+          "after_sources": 236
+        }
+      },
+      "target": 0.16428852865023078
+    },
+    {
+      "seeds": 3,
+      "weight": 1.2,
+      "strata": {
+        "1": {
+          "n": 0,
+          "before": 0,
+          "after": 0,
+          "gains": 0,
+          "losses": 0,
+          "before_sources": 0,
+          "after_sources": 0
+        },
+        "2": {
+          "n": 189,
+          "before": 45,
+          "after": 42,
+          "gains": 1,
+          "losses": 4,
+          "before_sources": 177,
+          "after_sources": 171
+        },
+        "3": {
+          "n": 188,
+          "before": 20,
+          "after": 18,
+          "gains": 0,
+          "losses": 2,
+          "before_sources": 228,
+          "after_sources": 232
+        }
+      },
+      "target": 0.158983451536643
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+name: Offline checks
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install ".[dev]"
+      - run: python -m pytest -q
+      - run: python -m pytest -q ../benchmarks/mtrag-govt/test_benchmark.py ../benchmarks/sharc/test_protocol.py
+      - run: python -m unittest discover -s ../loadtest -p test_topology.py
+      - run: python -m scripts.eval_document_chat --report document-chat.json
+      - run: python -m scripts.eval_document_chat --suite ../examples/service-desk/checks.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: document-chat-${{ matrix.os }}
+          path: backend/document-chat.json
+          if-no-files-found: ignore
+
+  helm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/setup-helm@v5.0.0
+        with:
+          version: v3.18.6
+          checksum-policy: required
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install PyYAML
+      - run: python deploy/helm/test_chart.py
+
+  node:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        project: [services/pi-agent, web]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: ${{ matrix.project }}
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: ${{ matrix.project }}/package-lock.json
+      - run: npm ci
+      - if: matrix.project == 'services/pi-agent'
+        run: npm test
+      - if: matrix.project == 'web'
+        run: npm run build
+      - if: matrix.project == 'web'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - if: matrix.project == 'web'
+        run: python -m pip install ../backend
+      - if: matrix.project == 'web'
+        run: npx playwright install chromium --only-shell --with-deps
+      - if: matrix.project == 'web'
+        run: npm run test:browser
+        env:
+          SMOKE_OUTPUT: ${{ runner.temp }}/browser-results
+      - if: failure() && matrix.project == 'web'
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-${{ matrix.os }}
+          path: ${{ runner.temp }}/browser-results
+          if-no-files-found: ignore

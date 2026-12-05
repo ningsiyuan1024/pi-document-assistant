@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "name": "青禾差旅试点（虚构）",
+  "collections": [
+    {
+      "id": "travel",
+      "name": "差旅政策",
+      "directories": [
+        "travel"
+      ]
+    }
+  ]
+}

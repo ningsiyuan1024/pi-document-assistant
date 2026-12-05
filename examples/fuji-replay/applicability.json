@@ -1,0 +1,53 @@
+{
+  "bindings": [
+    {
+      "model": "X-H1",
+      "model_aliases": [
+        "FUJIFILM X-H1",
+        "富士 X-H1"
+      ],
+      "department": "camera",
+      "file_name": "manuals/x-h1_电池充电.html",
+      "file_hash": "sha256:52694aaa51bf697073e11fdd3cb7ace21d7131a6e0d91a1d4ae304ec48e9e4cb",
+      "source": "https://app.fujifilm-dsc.com/zhs/manual/x-h1/first_step/battery_charge/index.html"
+    },
+    {
+      "model": "X-H2",
+      "model_aliases": [
+        "FUJIFILM X-H2",
+        "富士 X-H2"
+      ],
+      "department": "camera",
+      "file_name": "manuals/x-h2_电池充电.html",
+      "file_hash": "sha256:c5bd73ab1fde65bd08d57ffb6e7c6fb336db885e71d6a2a692ea6fea3d75ca2a",
+      "source": "https://app.fujifilm-dsc.com/zhs/manual/x-h2/first_step/battery_charge/"
+    }
+  ],
+  "clarifications": [
+    {
+      "terms": [
+        "充不进电",
+        "无法充电",
+        "充不上电",
+        "充不了电",
+        "不能充电"
+      ],
+      "models": [
+        "X-H1",
+        "X-H2"
+      ],
+      "question": "请问相机的具体型号是什么？您是用外置充电器还是用 USB 线充电？指示灯现在是什么状态？"
+    },
+    {
+      "terms": [
+        "随机附带的电池",
+        "随机电池"
+      ],
+      "models": [
+        "X-H1",
+        "X-H2"
+      ],
+      "question": "请问是 X-H1 还是 X-H2？"
+    }
+  ]
+}

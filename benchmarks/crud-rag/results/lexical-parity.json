@@ -1,0 +1,8 @@
+{
+  "source_rows": 609,
+  "query_count": 64,
+  "all_candidate_ranks_compared": 38569,
+  "max_abs_score_difference": 0,
+  "query_selection": "first 64 development qids by SHA256 of 'parity:'+qid",
+  "row_selection": "global corpus ordinal modulo 151 equals 37"
+}

@@ -1,0 +1,170 @@
+{
+  "version": 1,
+  "scope_terms": [
+    "差旅",
+    "出差",
+    "纸质回执",
+    "青禾服务台"
+  ],
+  "fields": {
+    "region": {
+      "kind": "enum",
+      "pattern": "(?P<value>[东南西北中]区)",
+      "question": "请问此次出差适用哪个地区？"
+    },
+    "date": {
+      "kind": "date",
+      "pattern": "(?<!\\d)(?=\\d{4}\\s*年|\\d{1,2}\\s*月)(?:(?P<year>\\d{4})\\s*年)?(?:\\s*(?P<month>\\d{1,2})\\s*月(?:\\s*(?P<day>\\d{1,2})\\s*(?:日|号))?)?",
+      "question": "请问出差开始日期是哪一天？",
+      "ambiguous_pattern": "(?:早于|晚于|不早于|不晚于)\\s*\\d|(?:年|月|日)(?:以前|以后|之前|之后|左右)|\\d日\\s*(?:至|到|[-~])\\s*\\d"
+    },
+    "amount": {
+      "kind": "decimal",
+      "pattern": "(?<![\\d.,])(?P<value>[+-]?(?:\\d{1,3}(?:,\\d{3})+|\\d+)(?:\\.\\d+)?)\\s*元",
+      "question": "请问单笔报销金额是多少元？",
+      "ambiguous_pattern": "(?:超过|高于|低于|不超过|不到|至少|至多|约为|大约)\\s*(?:人民币\\s*)?\\d|\\d\\s*元(?:左右|以内|以下|以上)|\\d\\s*(?:元\\s*)?(?:至|到|[-~])\\s*\\d+(?:\\.\\d+)?\\s*元"
+    }
+  },
+  "reply_prefixes": [
+    "一共",
+    "出差从",
+    "出差日期是",
+    "报销金额是",
+    "人民币"
+  ],
+  "reply_suffixes": [
+    "开始"
+  ],
+  "topics": {
+    "approval": {
+      "terms": [
+        "审批",
+        "审核人"
+      ],
+      "rules": [
+        {
+          "when": {
+            "region": {
+              "one_of": [
+                "北区",
+                "南区"
+              ]
+            },
+            "date": {
+              "minimum": "2026-01-01",
+              "maximum": "2026-12-31"
+            },
+            "amount": {
+              "minimum": "0",
+              "min_inclusive": false,
+              "maximum": "1000"
+            }
+          },
+          "source": {
+            "department": "travel",
+            "file_name": "travel/small.txt",
+            "file_hash": "sha256:74f0a82bfaf98e9669bb03a018fdd97b5093701a0097c6def9374acde1787a64",
+            "passage_contains": "审批人"
+          }
+        },
+        {
+          "when": {
+            "region": {
+              "one_of": [
+                "北区"
+              ]
+            },
+            "date": {
+              "minimum": "2026-01-01",
+              "maximum": "2026-06-30"
+            },
+            "amount": {
+              "minimum": "1000",
+              "min_inclusive": false
+            }
+          },
+          "source": {
+            "department": "travel",
+            "file_name": "travel/north-old.txt",
+            "file_hash": "sha256:d281340362b5ade37d949cf147ecd0ead8ac6f57a5f78610b5af3a8e360d4abf",
+            "passage_contains": "审批人"
+          }
+        },
+        {
+          "when": {
+            "region": {
+              "one_of": [
+                "北区"
+              ]
+            },
+            "date": {
+              "minimum": "2026-07-01",
+              "maximum": "2026-12-31"
+            },
+            "amount": {
+              "minimum": "1000",
+              "min_inclusive": false
+            }
+          },
+          "source": {
+            "department": "travel",
+            "file_name": "travel/north-new.txt",
+            "file_hash": "sha256:d288a73b38f02e0ce15253a1104e33044681b16a8efe106d8ba3e9462b3120fa",
+            "passage_contains": "审批人"
+          }
+        },
+        {
+          "when": {
+            "region": {
+              "one_of": [
+                "南区"
+              ]
+            },
+            "date": {
+              "minimum": "2026-01-01",
+              "maximum": "2026-12-31"
+            },
+            "amount": {
+              "minimum": "1000",
+              "min_inclusive": false
+            }
+          },
+          "source": {
+            "department": "travel",
+            "file_name": "travel/south.txt",
+            "file_hash": "sha256:9546f3a637eb9ce33c7e74c0119305931a349a6cd89aa07c8de7b2aa7599c3a0",
+            "passage_contains": "审批人"
+          }
+        }
+      ]
+    },
+    "paper_receipt_location": {
+      "terms": [
+        "交到哪里",
+        "交哪里",
+        "交到哪",
+        "提交地点",
+        "交给谁"
+      ],
+      "rules": [
+        {
+          "source": {
+            "department": "travel",
+            "file_name": "travel/common.txt",
+            "file_hash": "sha256:d47e95a248515bac09db4c7455c56034863907e8d8ac00851b0f304aefa584fe",
+            "passage_contains": "提交纸质回执"
+          },
+          "when": {
+            "region": {
+              "one_of": [
+                "北区",
+                "南区"
+              ],
+              "required": false
+            }
+          }
+        }
+      ]
+    }
+  }
+}

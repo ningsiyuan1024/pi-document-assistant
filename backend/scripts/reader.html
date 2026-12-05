@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>本机文档问答 · 文枢</title>
+  <link rel="stylesheet" href="/reader-assets/reader.css">
+  <script defer src="/reader-assets/reader.js"></script>
+</head>
+<body>
+  <header>
+    <strong>文枢</strong>
+    <span>本机文档问答</span>
+    <button type="button" id="reset" disabled>新对话</button>
+  </header>
+  <main>
+    <h1>向文档提问</h1>
+    <div id="scope" hidden>
+      <label for="department">资料集合</label>
+      <select id="department"><option value="">自动选择</option></select>
+    </div>
+    <div id="example" {{example}}>
+      <span>试问示例手册</span>
+      <button type="button" id="sample">随机附带的电池是什么型号？</button>
+    </div>
+    <section id="conversation" aria-label="对话记录"></section>
+    <form id="ask">
+      <label for="question">你的问题</label>
+      <textarea id="question" rows="2" required placeholder="输入问题，或补充上一问的条件"></textarea>
+      <div class="actions">
+        <p id="status" role="status">正在连接本机服务…</p>
+        <button id="send" type="submit" disabled>发送</button>
+      </div>
+    </form>
+    <noscript>请启用 JavaScript 后使用文档问答。</noscript>
+  </main>
+</body>
+</html>

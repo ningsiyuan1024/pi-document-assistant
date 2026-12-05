@@ -1,0 +1,144 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "identity",
+      "question": "学籍办公室补证时，去哪里核验身份？",
+      "departments": [
+        "registry"
+      ],
+      "clauses": [
+        {
+          "source": "registry/补证办法.md",
+          "quote": "申请人到紫竹楼一层核验身份",
+          "fact": "紫竹楼一层"
+        }
+      ]
+    },
+    {
+      "id": "collect",
+      "question": "学籍办公室补领的新证到哪里领取？",
+      "departments": [
+        "registry"
+      ],
+      "clauses": [
+        {
+          "source": "registry/补证办法.md",
+          "quote": "到翠竹楼三层领取新证",
+          "fact": "翠竹楼三层"
+        }
+      ]
+    },
+    {
+      "id": "cost",
+      "question": "财务办公室对补领证件收多少工本费？",
+      "departments": [
+        "accounts"
+      ],
+      "clauses": [
+        {
+          "source": "accounts/补证收费.md",
+          "quote": "工本费为35元",
+          "fact": "35元"
+        }
+      ]
+    },
+    {
+      "id": "receipt",
+      "question": "财务办公室收费后开什么凭证？",
+      "departments": [
+        "accounts"
+      ],
+      "clauses": [
+        {
+          "source": "accounts/补证收费.md",
+          "quote": "财务窗口开具电子收据",
+          "fact": "电子收据"
+        }
+      ]
+    },
+    {
+      "id": "door-card",
+      "question": "设施办公室批准的实验室门卡去哪里领？",
+      "departments": [
+        "facilities"
+      ],
+      "clauses": [
+        {
+          "source": "facilities/门卡管理.md",
+          "quote": "实验室门卡在白杨楼二层领取",
+          "fact": "白杨楼二层"
+        }
+      ]
+    },
+    {
+      "id": "both",
+      "question": "补领证件时，财务办公室收多少工本费，学籍办公室要求到哪里核验身份？",
+      "departments": [
+        "accounts",
+        "registry"
+      ],
+      "clauses": [
+        {
+          "source": "accounts/补证收费.md",
+          "quote": "工本费为35元",
+          "fact": "35元"
+        },
+        {
+          "source": "registry/补证办法.md",
+          "quote": "申请人到紫竹楼一层核验身份",
+          "fact": "紫竹楼一层"
+        }
+      ]
+    },
+    {
+      "id": "same-doc",
+      "question": "学籍办公室补证，核验和领取分别去哪里？",
+      "departments": [
+        "registry"
+      ],
+      "clauses": [
+        {
+          "source": "registry/补证办法.md",
+          "quote": "申请人到紫竹楼一层核验身份",
+          "fact": "紫竹楼一层"
+        },
+        {
+          "source": "registry/补证办法.md",
+          "quote": "到翠竹楼三层领取新证",
+          "fact": "翠竹楼三层"
+        }
+      ]
+    },
+    {
+      "id": "no-dept-in-question",
+      "question": "补办校园证件要交多少钱？",
+      "departments": [
+        "accounts"
+      ],
+      "clauses": [
+        {
+          "source": "accounts/补证收费.md",
+          "quote": "工本费为35元",
+          "fact": "35元"
+        }
+      ]
+    },
+    {
+      "id": "no-phone",
+      "question": "财务办公室开电子收据的服务热线号码是多少？",
+      "departments": [
+        "accounts"
+      ],
+      "abstain": true
+    },
+    {
+      "id": "no-email",
+      "question": "设施办公室收门卡挂失申请的电子邮箱是什么？",
+      "departments": [
+        "facilities"
+      ],
+      "abstain": true
+    }
+  ]
+}

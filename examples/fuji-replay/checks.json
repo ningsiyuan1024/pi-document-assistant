@@ -1,0 +1,53 @@
+{
+  "pack": "document-pack.json",
+  "cases": [
+    {
+      "id": "battery-id",
+      "category": "型号与改口",
+      "turns": [
+        {
+          "query": "X-H2 随机附带的电池是什么型号？",
+          "contains": "NP-W235",
+          "status": "extractive",
+          "sources": [
+            "manuals/x-h2_电池充电.html"
+          ],
+          "selection": "user"
+        },
+        {
+          "query": "说错了，不是 X-H2，是 X-H1。",
+          "contains": "NP-W126S",
+          "status": "extractive",
+          "sources": [
+            "manuals/x-h1_电池充电.html"
+          ],
+          "selection": "correction"
+        }
+      ]
+    },
+    {
+      "id": "usb-follow-up",
+      "category": "续问的范围与原文",
+      "turns": [
+        {
+          "query": "X-H2 关机时用 USB 充电正常，一开相机电量还是慢慢掉，这是怎么回事？",
+          "contains": "USB 连接将用于为相机供电",
+          "status": "extractive",
+          "sources": [
+            "manuals/x-h2_电池充电.html"
+          ],
+          "selection": "user"
+        },
+        {
+          "query": "那我想接着给电池充电，现在该怎么做？",
+          "contains": "关闭相机电源",
+          "status": "extractive",
+          "sources": [
+            "manuals/x-h2_电池充电.html"
+          ],
+          "selection": "session"
+        }
+      ]
+    }
+  ]
+}

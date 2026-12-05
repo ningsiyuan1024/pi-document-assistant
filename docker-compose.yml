@@ -1,0 +1,129 @@
+name: wenshu
+
+# The API and queue worker must use the same database, vector index and document pack.
+x-python-service: &python-service
+  build:
+    context: ./backend
+    args:
+      VECTOR_BACKEND: ${VECTOR_BACKEND:-mongo}
+  restart: unless-stopped
+  env_file: ${APP_ENV_FILE:-.env}
+  environment:
+    MONGODB_URI: mongodb://${MONGO_INITDB_ROOT_USERNAME:?}:${MONGO_INITDB_ROOT_PASSWORD:?}@mongodb:27017/${MONGODB_DB:-wenshu}?authSource=admin
+    REDIS_ADDR: redis://:${REDIS_PASSWORD:?}@redis:6379
+    STORAGE_MODE: mongo
+    MONGODB_DB: ${MONGODB_DB:-wenshu}
+    AUTH_SECRET: ${AUTH_SECRET:?}
+    INTERNAL_API_TOKEN: ${INTERNAL_API_TOKEN:?}
+    VECTOR_BACKEND: ${VECTOR_BACKEND:-mongo}
+    PI_AGENT_URL: http://pi-agent:8100
+    UPLOAD_STORAGE_DIR: /data/uploads
+  depends_on:
+    mongodb:
+      condition: service_healthy
+    redis:
+      condition: service_healthy
+  volumes:
+    - upload_data:/data/uploads
+    - type: bind
+      source: ${DOCUMENTS_DIR:-./backend/evaluation/manuals}
+      target: /kit
+      read_only: true
+      bind:
+        create_host_path: false
+
+services:
+  mongodb:
+    image: mongo:7.0
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_INITDB_ROOT_USERNAME:?}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_INITDB_ROOT_PASSWORD:?}
+    volumes:
+      - mongodb_data:/data/db
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh --quiet -u \"$$MONGO_INITDB_ROOT_USERNAME\" -p \"$$MONGO_INITDB_ROOT_PASSWORD\" --authenticationDatabase admin --eval \"quit(db.runCommand({ping:1}).ok ? 0 : 1)\""]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    environment:
+      REDISCLI_AUTH: ${REDIS_PASSWORD:?}
+    command: ["sh", "-c", "exec redis-server --appendonly yes --requirepass \"$$REDISCLI_AUTH\""]
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli ping | grep -qx PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    <<: *python-service
+    ports:
+      - "127.0.0.1:${API_PORT:-8000}:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/readyz', timeout=3).read()"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  worker:
+    <<: *python-service
+    command: ["python", "-m", "scripts.async_worker"]
+
+  pi-agent:
+    build: ./services/pi-agent
+    restart: unless-stopped
+    environment:
+      PORT: 8100
+      HOST: 0.0.0.0
+      BACKEND_URL: http://backend:8000
+      INTERNAL_API_TOKEN: ${INTERNAL_API_TOKEN:?}
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+      DEEPSEEK_BASE_URL: ${DEEPSEEK_BASE_URL:-https://api.deepseek.com}
+      DEEPSEEK_MODEL: ${DEEPSEEK_MODEL:-deepseek-v4-flash}
+      RELAY_API_KEY: ${RELAY_API_KEY:-}
+      RELAY_BASE_URL: ${RELAY_BASE_URL:-}
+      RELAY_MODEL: ${RELAY_MODEL:-}
+      LOOP_ENABLED: ${LOOP_ENABLED:-true}
+      LOOP_PHASE: ${LOOP_PHASE:-human_in_loop}
+      HOOK_HIGH_CONFIDENCE: ${HOOK_HIGH_CONFIDENCE:-0.9}
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8100/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  web:
+    build:
+      context: ./web
+      args:
+        BACKEND_URL: http://backend:8000
+    restart: unless-stopped
+    environment:
+      HOSTNAME: 0.0.0.0
+      PORT: 3000
+    ports:
+      - "127.0.0.1:${WEB_PORT:-8080}:3000"
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  mongodb_data:
+  redis_data:
+  upload_data:

@@ -1,0 +1,62 @@
+{{- if .Values.piAgent.enabled }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "wenshu.fullname" . }}-pi
+  labels:
+    {{- include "wenshu.labels" . | nindent 4 }}
+spec:
+  selector:
+    app: {{ include "wenshu.fullname" . }}-pi
+  ports:
+    - port: 8100
+      targetPort: 8100
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "wenshu.fullname" . }}-pi
+  labels:
+    {{- include "wenshu.labels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.piAgent.replicas }}
+  selector:
+    matchLabels:
+      app: {{ include "wenshu.fullname" . }}-pi
+  template:
+    metadata:
+      labels:
+        app: {{ include "wenshu.fullname" . }}-pi
+    spec:
+      containers:
+        - name: {{ include "wenshu.fullname" . }}-pi
+          image: "{{ .Values.piAgent.image.repository }}:{{ .Values.piAgent.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          ports:
+            - containerPort: 8100
+          env:
+            - name: DEEPSEEK_MODEL
+              value: {{ .Values.model.deepseekModel | quote }}
+            - name: DEEPSEEK_BASE_URL
+              value: {{ .Values.model.deepseekBaseUrl | quote }}
+            - name: PORT
+              value: "8100"
+            - name: BACKEND_URL
+              value: "http://{{ include "wenshu.fullname" . }}-backend:8000"
+            - name: DEEPSEEK_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "wenshu.secretName" . }}
+                  key: DEEPSEEK_API_KEY
+            - name: INTERNAL_API_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "wenshu.secretName" . }}
+                  key: INTERNAL_API_TOKEN
+          readinessProbe:
+            httpGet: { path: /health, port: 8100 }
+          livenessProbe:
+            httpGet: { path: /health, port: 8100 }
+          resources:
+            {{- toYaml .Values.piAgent.resources | nindent 12 }}
+{{- end }}

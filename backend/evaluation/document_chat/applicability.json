@@ -1,0 +1,55 @@
+{
+  "bindings": [
+    {
+      "model": "Demo-A1",
+      "department": "support",
+      "file_name": "Demo-A1.html",
+      "source": "随附设备手册清单，按文件名区分机型"
+    },
+    {
+      "model": "Demo-A10",
+      "department": "support",
+      "file_name": "Demo-A10.html",
+      "source": "随附设备手册清单，按文件名区分机型"
+    },
+    {
+      "model": "星桥账本",
+      "version": "2.1",
+      "department": "software",
+      "file_name": "billing-2.1.txt",
+      "source": "文档首句注明软件名称和版本"
+    },
+    {
+      "model": "星桥账本",
+      "version": "2.10",
+      "department": "software",
+      "file_name": "billing-2.10.txt",
+      "source": "文档首句注明软件名称和版本"
+    }
+  ],
+  "clarifications": [
+    {
+      "terms": [
+        "随机附带的电池"
+      ],
+      "models": [
+        "Demo-A1",
+        "Demo-A10"
+      ],
+      "question": "请问设备型号是什么？"
+    },
+    {
+      "terms": [
+        "月报导出"
+      ],
+      "models": [
+        "星桥账本"
+      ],
+      "versions": [
+        "2.1",
+        "2.10"
+      ],
+      "question": "请问使用的是哪个软件版本？"
+    }
+  ]
+}

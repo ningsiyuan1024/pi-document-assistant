@@ -1,0 +1,88 @@
+{
+  "protocol": "fixed lexical top32 over all pinned nonempty corpus lines, normalized BM25 plus 0.5*minmax BGE cosine, score complete source coverage in top five, count mapped questions only",
+  "upstream": "1aace383994e1f68efa12cf2a8e2dadfb4102ceb",
+  "row_count": 91964,
+  "holdout_selection": "first 75 query IDs by sha256(early-evaluation-v1/+qid) within each source-count stratum of held-out events, before inspecting scores",
+  "quantization": "dynamic int8, cached passage vectors stored float16. Exploratory batch grouping differs from canonical standalone CLI; exact ranks can vary for near-ties.",
+  "development": {
+    "1": {
+      "total": 191,
+      "fully_mapped": 0,
+      "lexical_all_at_5": 0,
+      "blend_all_at_5": 0,
+      "gained": 0,
+      "lost": 0
+    },
+    "2": {
+      "total": 190,
+      "fully_mapped": 189,
+      "lexical_all_at_5": 45,
+      "blend_all_at_5": 50,
+      "gained": 8,
+      "lost": 3
+    },
+    "3": {
+      "total": 190,
+      "fully_mapped": 188,
+      "lexical_all_at_5": 20,
+      "blend_all_at_5": 22,
+      "gained": 2,
+      "lost": 0
+    }
+  },
+  "development_ranks_sha256": "4f31b8eb2295265ca7c83cdb841289a1d3c55b62a3f830dae0682172cbb7bae9",
+  "sampled_holdout": {
+    "1": {
+      "total": 75,
+      "fully_mapped": 0,
+      "lexical_all_at_5": 0,
+      "blend_all_at_5": 0,
+      "gained": 0,
+      "lost": 0
+    },
+    "2": {
+      "total": 75,
+      "fully_mapped": 75,
+      "lexical_all_at_5": 27,
+      "blend_all_at_5": 30,
+      "gained": 3,
+      "lost": 0
+    },
+    "3": {
+      "total": 75,
+      "fully_mapped": 73,
+      "lexical_all_at_5": 11,
+      "blend_all_at_5": 10,
+      "gained": 1,
+      "lost": 2
+    }
+  },
+  "sampled_holdout_ranks_sha256": "560164699e6eb76c5a964e82de3bd43f28a0e8263a44b4cfc03add4b258d0e65",
+  "all_holdout": {
+    "1": {
+      "total": 609,
+      "fully_mapped": 0,
+      "lexical_all_at_5": 0,
+      "blend_all_at_5": 0,
+      "gained": 0,
+      "lost": 0
+    },
+    "2": {
+      "total": 607,
+      "fully_mapped": 596,
+      "lexical_all_at_5": 178,
+      "blend_all_at_5": 177,
+      "gained": 14,
+      "lost": 15
+    },
+    "3": {
+      "total": 607,
+      "fully_mapped": 589,
+      "lexical_all_at_5": 88,
+      "blend_all_at_5": 90,
+      "gained": 12,
+      "lost": 10
+    }
+  },
+  "all_holdout_ranks_sha256": "5e62c8bad6cb4c03d67951dd35e0608c21b8418657af4e9f33bfba2d87f4104a"
+}
