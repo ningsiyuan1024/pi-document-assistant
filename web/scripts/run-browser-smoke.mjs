@@ -2,11 +2,15 @@ import { spawnSync } from "node:child_process";
 import { cp, mkdtemp, rm, symlink } from "node:fs/promises";
 import { createServer } from "node:net";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { isAbsolute, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const web = fileURLToPath(new URL("../", import.meta.url));
-const scratch = await mkdtemp(join(tmpdir(), "wenshu-browser-"));
+// Next builds relative entry paths from the copied app to its linked node_modules.
+// Windows cannot express that path across drives. Use a sibling of web in that case.
+const temp = tmpdir();
+const scratchParent = isAbsolute(relative(web, temp)) ? resolve(web, "..") : temp;
+const scratch = await mkdtemp(join(scratchParent, "wenshu-browser-"));
 const output = process.env.SMOKE_OUTPUT
   ? resolve(process.env.SMOKE_OUTPUT)
   : await mkdtemp(join(tmpdir(), "wenshu-browser-results-"));
