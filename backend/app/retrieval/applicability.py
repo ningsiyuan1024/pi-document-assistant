@@ -5,7 +5,7 @@ import re
 import unicodedata
 from collections import defaultdict
 from pathlib import Path
-from typing import Annotated, Iterable, Literal
+from typing import Annotated, Collection, Iterable, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
 
@@ -129,6 +129,18 @@ class ApplicabilityMap:
         normalized = _normalize(query)
         return {"models": sorted(self.models.match(normalized)), "versions": sorted(self.versions.match(normalized))}
 
+    def _matching_bindings(self, models: Collection[str], versions: Collection[str]) -> list[Binding]:
+        candidates = [b for b in self.bindings if not models or b.model in models]
+        if not versions:
+            return candidates
+        exact = [b for b in candidates if b.version in versions]
+        if len(models) > 1 and set(versions) == {b.version for b in exact}:
+            # All requested versions belong to named products. Also keep the
+            # other named products whose manuals have no version dimension.
+            versioned_models = {b.model for b in candidates if b.version is not None}
+            exact.extend(b for b in candidates if b.model not in versioned_models)
+        return exact
+
     def refers_to_previous(self, query: str) -> bool:
         text = _normalize(query)
         if not re.match(r"^(?:那(?:么|我|接下来|接着|现在|还|要|怎么|如果)|接着|然后|刚才|上述|"
@@ -194,10 +206,7 @@ class ApplicabilityMap:
         if models and not versions and _EXPLICIT_VERSION.search(_normalize(query)):
             return [], []
 
-        bindings = (
-            b for b in self.bindings
-            if (not models or b.model in models) and (not versions or b.version in versions)
-        )
+        bindings = self._matching_bindings(models, versions)
         rows = await self._visible_bindings(bindings, dept_ids, store)
         evidence = [
             {"doc_id": doc_id, "model": b.model, "version": b.version, "department": b.department,
@@ -248,9 +257,8 @@ class ApplicabilityMap:
         if not rules:
             return None
         if evidence is None:
-            bindings = (b for b in self.bindings
-                        if (not models or b.model in models) and (not versions or b.version in versions)
-                        and any(rule.choice(b.model, b.version) for rule in rules))
+            bindings = (b for b in self._matching_bindings(models, versions)
+                        if any(rule.choice(b.model, b.version) for rule in rules))
             rows = await self._visible_bindings(bindings, dept_ids, store)
             evidence = [{"doc_id": id_, "model": b.model, "version": b.version} for id_, b in rows]
         for rule in rules:

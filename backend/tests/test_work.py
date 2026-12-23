@@ -100,6 +100,43 @@ async def test_software_issue_routes_by_source_and_limits_department_queue(desk)
     assert await operator.list_work(queue=True) == []
 
 
+async def test_one_relevant_excerpt_cannot_narrow_a_two_department_request(desk):
+    reader, admin, _, _ = desk
+    goal = "Desk-D10 和云笺 2.10 都不能下载归档，请排查。"
+    plan = await reader.work(goal)
+    assert {doc["department"] for doc in plan.reply.route["applicability"]["documents"]} == {"equipment", "software"}
+    assert plan.reply.citations
+    assert plan.draft is None
+    response = await reader.http.post("api/v1/work", json={"goal": goal, "trace_id": plan.reply.trace_id})
+    assert response.status_code == 409
+    assert await reader.list_work() == [] and await admin.list_work(queue=True) == []
+
+    scoped = await reader.work("云笺 2.10 无法下载归档，请排查。", collections=["software"])
+    assert scoped.draft.dept_id == "software"
+
+
+@pytest.mark.parametrize("hidden", ["archived", "restricted"])
+async def test_missing_named_device_cannot_turn_a_joint_request_into_a_software_order(desk, hidden):
+    reader, admin, _, store = desk
+    if hidden == "archived":
+        device = await reader.ask("Desk-D10 领取回执时按哪个键？")
+        path = f"api/v1/documents/{device.citations[0].doc_id}/status"
+        assert (await admin.http.post(path, json={"status": "archived"})).json()["code"] == 0
+    else:
+        account = await store.get("users", "student")
+        await store.upsert("users", {**account, "dept_id": "software"})
+
+    goal = "Desk-D10 领取回执和云笺 2.10 导出回执均失败，请排查。"
+    plan = await reader.work(goal)
+    assert {s.file_name for s in plan.reply.citations} == {"software/2.10.txt"}
+    assert plan.draft is None
+    response = await reader.http.post("api/v1/work", json={"goal": goal, "trace_id": plan.reply.trace_id})
+    assert response.status_code == 409
+    assert await reader.list_work() == [] and await admin.list_work(queue=True) == []
+    single = await reader.work("云笺 2.10 导出回执失败，请排查。")
+    assert single.draft.dept_id == "software"
+
+
 async def test_archive_between_preview_and_approval_stops_submission(desk):
     reader, admin, _, store = desk
     draft = (await reader.work(GOAL)).draft

@@ -9,7 +9,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from app.integrations.pi_runtime import PiAgentRuntimeClient
 from app.storage.store import DataStore
-from wenshu.schema import Source, WorkOrder
+from wenshu.schema import Source, WorkOrder, work_department
 
 
 class WorkNotFound(Exception):
@@ -72,10 +72,9 @@ class WorkAgent:
         sources = [Source.model_validate(c) for c in trace.get("citations") or []]
         if not sources or (trace.get("verification") or {}).get("status") not in {"extractive", "passed"}:
             raise WorkConflict("请先补全问题，取得带原文的摘录或通过校验的回答。")
-        departments = {s.dept_id for s in sources}
-        if len(departments) != 1 or not sources[0].dept_id:
+        dept = work_department(sources, trace.get("applicability"))
+        if not dept:
             raise WorkConflict("请先限定一个部门查询，避免把其他部门的内容带入工单。")
-        dept = sources[0].dept_id
         if user.get("dept_id") and user["dept_id"] != dept:
             raise WorkNotFound
         identity = json.dumps([user["id"], trace_id, goal], ensure_ascii=False).encode()

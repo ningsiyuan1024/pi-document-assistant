@@ -17,6 +17,20 @@ class Source(BaseModel):
     section_path: list[str] = Field(default_factory=list)
 
 
+def work_department(citations: list[Source], applicability: Optional[dict]) -> Optional[str]:
+    """An answer may cite only a subset of the documents matched for this request."""
+    if not citations or not citations[0].dept_id:
+        return None
+    scope = applicability or {}
+    documents = scope.get("documents", [])
+    models = set(scope.get("terms", {}).get("models", []))
+    if len(models) > 1 and not models.issubset({doc.get("model") for doc in documents}):
+        return None
+    departments = {source.dept_id for source in citations}
+    departments.update(doc.get("department") for doc in documents)
+    return citations[0].dept_id if len(departments) == 1 else None
+
+
 class Verification(BaseModel):
     model_config = ConfigDict(extra="allow")
     status: str
