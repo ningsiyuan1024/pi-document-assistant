@@ -28,11 +28,15 @@ jobs:
       - run: python -m scripts.eval_document_chat --suite ../examples/service-desk/checks.json
       - name: Check work orders against receipts and department queues
         run: python -m scripts.eval_work --report work-orders.json
+      - name: Reject cross-department drafts in both product orders
+        run: python -m scripts.eval_work --suite ../benchmarks/work-orders/challenge.json --report cross-department.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: work-orders-${{ matrix.os }}
-          path: backend/work-orders.json
+          path: |
+            backend/work-orders.json
+            backend/cross-department.json
           if-no-files-found: ignore
       - uses: actions/upload-artifact@v4
         if: always()

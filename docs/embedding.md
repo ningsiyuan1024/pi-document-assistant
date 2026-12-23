@@ -38,7 +38,11 @@ async def confirm(reader, order_id):
     return await reader.submit_work(order_id)
 ```
 
-仅接受有原文的摘录或通过校验的回答，所有来源须属于同一部门。缺型号时，保留原请求、补充型号，再传入 `session_id=plan.reply.session_id` 调用 `work()`。多部门时用 `collections=[目标集合]` 限定范围。原文只能说明操作依据，用户自述的故障仍需处理人核实。配置 Pi 后，`work_plan` 会收到请求和至多五段原文，禁用工具。未配置 Pi 或输出无效时使用本地模板。
+仅接受有原文的摘录或通过校验的回答。缺型号时，保留原请求、补充型号，再传入 `session_id=plan.reply.session_id` 调用 `work()`。
+
+若适用资料或引用涉及多个部门，或已识别的多个产品中有产品缺少可用资料，`work()` 返回查询结果并暂停拟单。请让用户选择先处理哪个产品，用单一产品的请求重新调用 `work()`。例如，用户同时报告设备和软件故障后，可先提交“云笺 2.10 导出回执失败，请排查”。仅设置 `collections` 限制可见范围不会改写用户的请求。
+
+原文只能说明操作依据，用户自述的故障仍需处理人核实。配置 Pi 后，`work_plan` 会收到请求和至多五段原文，禁用工具。未配置 Pi 或输出无效时使用本地模板。
 
 所有 HTTP 路径以 `/api/v1/work` 开头，沿用登录令牌。工单字段见 [WorkOrder](../backend/wenshu/schema.py)，完整示例见 [work_order.py](../examples/work_order.py)。
 

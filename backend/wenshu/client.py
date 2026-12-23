@@ -6,7 +6,7 @@ from typing import AsyncIterator, Optional, Sequence, Union
 
 import httpx
 
-from .schema import ChatReply, WorkOrder, WorkPlan
+from .schema import ChatReply, WorkOrder, WorkPlan, work_department
 
 
 class DocumentClient:
@@ -43,9 +43,9 @@ class DocumentClient:
         if not goal or len(goal) > 2000:
             raise ValueError("goal must contain 1 to 2000 characters")
         reply = await self.ask(goal, collections=collections, session_id=session_id)
-        departments = {source.dept_id for source in reply.citations}
+        applicability = (reply.route or {}).get("applicability")
         if (reply.trace_id and reply.verification.status in {"extractive", "passed"}
-                and len(departments) == 1 and "" not in departments):
+                and work_department(reply.citations, applicability)):
             return WorkPlan(reply=reply, draft=await self.prepare_work(goal, trace_id=reply.trace_id))
         return WorkPlan(reply=reply)
 
