@@ -100,6 +100,21 @@ async def test_software_issue_routes_by_source_and_limits_department_queue(desk)
     assert await operator.list_work(queue=True) == []
 
 
+async def test_one_relevant_excerpt_cannot_narrow_a_two_department_request(desk):
+    reader, admin, _, _ = desk
+    goal = "Desk-D10 和云笺 2.10 都不能下载归档，请排查。"
+    plan = await reader.work(goal)
+    assert {doc["department"] for doc in plan.reply.route["applicability"]["documents"]} == {"equipment", "software"}
+    assert plan.reply.citations
+    assert plan.draft is None
+    response = await reader.http.post("api/v1/work", json={"goal": goal, "trace_id": plan.reply.trace_id})
+    assert response.status_code == 409
+    assert await reader.list_work() == [] and await admin.list_work(queue=True) == []
+
+    scoped = await reader.work("云笺 2.10 无法下载归档，请排查。", collections=["software"])
+    assert scoped.draft.dept_id == "software"
+
+
 async def test_archive_between_preview_and_approval_stops_submission(desk):
     reader, admin, _, store = desk
     draft = (await reader.work(GOAL)).draft
