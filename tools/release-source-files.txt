@@ -140,6 +140,7 @@ backend/scripts/create_admin.py
 backend/scripts/demo_manuals.py
 backend/scripts/doctor.py
 backend/scripts/eval_document_chat.py
+backend/scripts/eval_work.py
 backend/scripts/evaluate_policy.py
 backend/scripts/evaluate_rag.py
 backend/scripts/ingest_department_files.py
@@ -197,6 +198,7 @@ backend/tests/test_shared_bm25_cache.py
 backend/tests/test_store.py
 backend/tests/test_strategy_release.py
 backend/tests/test_work.py
+backend/tests/test_work_benchmark.py
 backend/wenshu/__init__.py
 backend/wenshu/client.py
 backend/wenshu/schema.py
@@ -268,6 +270,9 @@ benchmarks/sharc/README.md
 benchmarks/sharc/benchmark.py
 benchmarks/sharc/dev-offline.json
 benchmarks/sharc/test_protocol.py
+benchmarks/work-orders/README.md
+benchmarks/work-orders/cases.json
+benchmarks/work-orders/challenge.json
 deploy/README.md
 deploy/compose_smoke.py
 deploy/helm/test_chart.py

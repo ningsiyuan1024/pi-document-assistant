@@ -26,6 +26,14 @@ jobs:
       - run: python -m unittest discover -s ../loadtest -p test_topology.py
       - run: python -m scripts.eval_document_chat --report document-chat.json
       - run: python -m scripts.eval_document_chat --suite ../examples/service-desk/checks.json
+      - name: Check work orders against receipts and department queues
+        run: python -m scripts.eval_work --report work-orders.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: work-orders-${{ matrix.os }}
+          path: backend/work-orders.json
+          if-no-files-found: ignore
       - uses: actions/upload-artifact@v4
         if: always()
         with:

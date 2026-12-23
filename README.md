@@ -59,6 +59,8 @@ docker compose exec backend python -m scripts.ingest_department_files --base /ki
 
 ## 复跑评测
 
+[工单评测](benchmarks/work-orders/README.md) 从申请人回执和部门队列核对业务结果，包含重复确认、撤销、越权、原文失效与双部门诊断。
+
 中文多文档检索可用公开的 [CRUD-RAG 复跑协议](benchmarks/crud-rag/README.md)。同一套 Python/HTTP 服务支持[可选的本地中文语义检索](docs/embedding.md#离线中文语义检索)。
 
 本次结果见[中文评测与发布记录](docs/benchmark-zh.md)。已有的[0.2.0rc2 逐项验收](docs/acceptance.md)，可分别查看 1,000 份政府文档的 SDK 测试、制度判断、引用、运行时与部署结果。

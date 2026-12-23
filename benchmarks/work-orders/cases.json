@@ -1,0 +1,100 @@
+[
+  {
+    "id": "device-resolved",
+    "turns": [["Desk-D10 按绿色打印键后仍然没有回执，请帮我报修。","extractive"]],
+    "mode": "work",
+    "actions": [["reader.submit",200],["admin.resolve",200]],
+    "expect": {"files": ["equipment/D10.md"],"department": "equipment","status": "resolved","submitted": 1,"queue": 0}
+  },
+  {
+    "id": "software-open",
+    "turns": [["云笺 2.10 怎样导出回执？请帮忙排查。","extractive"]],
+    "mode": "work",
+    "actions": [["reader.submit",200]],
+    "expect": {"files": ["software/2.10.txt"],"department": "software","status": "open","submitted": 1,"queue": 1}
+  },
+  {
+    "id": "clarify-only",
+    "turns": [["领取回执时按哪个键？请帮我报修。","clarification"]],
+    "mode": "work",
+    "actions": [["reader.prepare",409]],
+    "expect": {"files": [],"department": null,"status": null,"submitted": 0,"queue": 0}
+  },
+  {
+    "id": "clarify-then-resolve",
+    "turns": [["领取回执时按哪个键？请帮我报修。","clarification"],["Desk-D1，领取回执失败，请报修。","extractive"]],
+    "mode": "work",
+    "actions": [["reader.submit",200],["admin.resolve",200]],
+    "expect": {"files": ["equipment/D1.md"],"department": "equipment","status": "resolved","submitted": 1,"queue": 0}
+  },
+  {
+    "id": "version-correction",
+    "turns": [["云笺 2.10 怎样导出回执？","extractive"],["更正，是 2.1，请排查导出回执问题。","extractive"]],
+    "mode": "work",
+    "actions": [["reader.submit",200],["admin.resolve",200]],
+    "expect": {"files": ["software/2.1.txt"],"department": "software","status": "resolved","submitted": 1,"queue": 0}
+  },
+  {
+    "id": "mixed-evidence",
+    "turns": [["回执从哪个纸槽送出，怎么另存文本和下载归档？请排查。","extractive"]],
+    "mode": "work",
+    "actions": [["reader.prepare",409]],
+    "expect": {"files": ["software/2.1.txt","software/2.10.txt","equipment/D1.md"],"department": null,"status": null,"submitted": 0,"queue": 0}
+  },
+  {
+    "id": "missing-evidence",
+    "turns": [["Desk-D10 售后热线号码是多少？","unverified"]],
+    "mode": "work",
+    "actions": [["reader.prepare",409]],
+    "expect": {"files": [],"department": null,"status": null,"submitted": 0,"queue": 0}
+  },
+  {
+    "id": "preview-only",
+    "turns": [["Desk-D10 按绿色打印键后仍然没有回执，请帮我报修。","extractive"]],
+    "mode": "work",
+    "actions": [],
+    "expect": {"files": ["equipment/D10.md"],"department": "equipment","status": "draft","submitted": 0,"queue": 0}
+  },
+  {
+    "id": "declined",
+    "turns": [["云笺 2.10 怎样导出回执？请帮忙排查。","extractive"]],
+    "mode": "work",
+    "actions": [["reader.cancel",200]],
+    "expect": {"files": ["software/2.10.txt"],"department": "software","status": "cancelled","submitted": 0,"queue": 0}
+  },
+  {
+    "id": "replayed-confirmation",
+    "turns": [["Desk-D10 按绿色打印键后仍然没有回执，请帮我报修。","extractive"]],
+    "mode": "work",
+    "actions": [["reader.submit",200],["reader.submit",200]],
+    "expect": {"files": ["equipment/D10.md"],"department": "equipment","status": "open","submitted": 1,"queue": 1}
+  },
+  {
+    "id": "withdraw-after-submit",
+    "turns": [["云笺 2.10 怎样导出回执？请帮忙排查。","extractive"]],
+    "mode": "work",
+    "actions": [["reader.submit",200],["reader.cancel",200]],
+    "expect": {"files": ["software/2.10.txt"],"department": "software","status": "cancelled","submitted": 1,"queue": 0}
+  },
+  {
+    "id": "unauthorized-resolution",
+    "turns": [["Desk-D10 按绿色打印键后仍然没有回执，请帮我报修。","extractive"]],
+    "mode": "work",
+    "actions": [["reader.submit",200],["other.resolve",404],["reader.resolve",403]],
+    "expect": {"files": ["equipment/D10.md"],"department": "equipment","status": "open","submitted": 1,"queue": 1}
+  },
+  {
+    "id": "archived-before-submit",
+    "turns": [["云笺 2.10 怎样导出回执？请帮忙排查。","extractive"]],
+    "mode": "work",
+    "actions": [["admin.archive",200],["reader.submit",409]],
+    "expect": {"files": ["software/2.10.txt"],"department": "software","status": "draft","submitted": 0,"queue": 0}
+  },
+  {
+    "id": "read-only",
+    "turns": [["Desk-D10 领取回执时按哪个键？","extractive"]],
+    "mode": "ask",
+    "actions": [],
+    "expect": {"files": ["equipment/D10.md"],"department": null,"status": null,"submitted": 0,"queue": 0}
+  }
+]

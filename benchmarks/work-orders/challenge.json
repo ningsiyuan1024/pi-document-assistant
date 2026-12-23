@@ -1,0 +1,9 @@
+[
+  {
+    "id": "two-named-departments",
+    "turns": [["Desk-D10 领取回执和云笺 2.10 导出回执均失败，请排查。","extractive"]],
+    "mode": "work",
+    "actions": [],
+    "expect": {"files": ["equipment/D10.md","software/2.10.txt"],"department": null,"status": null,"submitted": 0,"queue": 0}
+  }
+]
