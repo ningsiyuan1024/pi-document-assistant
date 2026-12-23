@@ -28,6 +28,7 @@ backend/app/api/routes/feedback.py
 backend/app/api/routes/health.py
 backend/app/api/routes/internal.py
 backend/app/api/routes/memory.py
+backend/app/api/routes/work.py
 backend/app/api/schemas.py
 backend/app/auth.py
 backend/app/config.py
@@ -46,6 +47,7 @@ backend/app/harness/agents/retrieval_agent.py
 backend/app/harness/agents/verifier_agent.py
 backend/app/harness/base.py
 backend/app/harness/orchestrator.py
+backend/app/harness/work.py
 backend/app/integrations/__init__.py
 backend/app/integrations/dept_agent_client.py
 backend/app/integrations/pi_client.py
@@ -194,6 +196,7 @@ backend/tests/test_shared_bm25.py
 backend/tests/test_shared_bm25_cache.py
 backend/tests/test_store.py
 backend/tests/test_strategy_release.py
+backend/tests/test_work.py
 backend/wenshu/__init__.py
 backend/wenshu/client.py
 backend/wenshu/schema.py
@@ -318,6 +321,7 @@ examples/service-desk/software/2.10.txt
 examples/travel-policy/README.md
 examples/travel-policy/compare.py
 examples/travel-policy/policy.json
+examples/work_order.py
 loadtest/README.md
 loadtest/compare_results.py
 loadtest/department-agent.js

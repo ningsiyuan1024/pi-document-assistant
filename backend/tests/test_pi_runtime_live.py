@@ -17,6 +17,7 @@ from fastapi.responses import StreamingResponse
 
 from app.api.router import api_router
 from app.deps import build_container
+from app.harness.work import WorkAgent
 
 
 pytestmark = pytest.mark.skipif(
@@ -72,6 +73,8 @@ class LocalModel:
             return "verify", '{"passed":true,"score":0.97,"issues":[]}'
         if "Loop 反思" in system:
             return "reflect", '{"root_causes":{"contract_model":1},"suggestions":[]}'
+        if "拟定待办" in system:
+            return "work_plan", '{"title":"电池检查","steps":["核对 Cell-14 电池"]}'
         if system == "contract-tools":
             return ("tool_result", '{"department":"support"}') if last_role == "tool" else ("tool_call", "")
         if system == "contract-broken-stream":
@@ -185,6 +188,27 @@ async def live_runtime(settings, monkeypatch, tmp_path):
                 await asyncio.wait_for(process.wait(), timeout=5)
             server.should_exit = True
             await asyncio.wait_for(serving, timeout=5)
+
+
+async def test_pi_work_plan_is_a_proposal_without_tools(live_runtime):
+    container, model, client = live_runtime
+    user = {"id": "contract-user", "role": "student"}
+    result = await container.orchestrator.answer(
+        QUESTION, session_id="work-chat", user_id=user["id"], dept_ids=["support"],
+    )
+    agent = WorkAgent(container.store, container.pi_runtime)
+    order = await agent.prepare(user, result["trace_id"], "请检查电池")
+    assert order.planner == "pi" and order.title == "电池检查"
+    assert order.status == "draft" and order.dept_id == "support"
+    role, body = model.requests[-1]
+    assert role == "work_plan" and not body.get("tools")
+    assert "Cell-14" in str(body["messages"][-1])
+    response = await client.post("/v1/agent/run", headers={"X-Internal-Token": TOKEN}, json={
+        "agentType": "work_plan", "systemPrompt": "拟定待办", "prompt": "请检查电池",
+        "allowedTools": ["list_departments", "save_rule"],
+    })
+    assert response.raise_for_status().json()["data"]["allowedTools"] == []
+    assert not model.requests[-1][1].get("tools")
 
 
 async def test_python_qa_and_loop_use_all_five_real_pi_stages(live_runtime):

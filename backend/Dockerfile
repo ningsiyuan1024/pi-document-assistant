@@ -9,6 +9,7 @@ WORKDIR /app
 
 COPY pyproject.toml LICENSE ./
 COPY app ./app
+COPY wenshu ./wenshu
 COPY scripts ./scripts
 COPY evaluation/manuals ./evaluation/manuals
 COPY evaluation/document_chat ./evaluation/document_chat

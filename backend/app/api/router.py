@@ -3,11 +3,12 @@ from __future__ import annotations
 
 from fastapi import APIRouter
 
-from app.api.routes import admin, auth, chat, departments, documents, feedback, health, internal, memory
+from app.api.routes import admin, auth, chat, departments, documents, feedback, health, internal, memory, work
 
 api_router = APIRouter(prefix="/api/v1")
 api_router.include_router(auth.router)
 api_router.include_router(chat.router)
+api_router.include_router(work.router)
 api_router.include_router(documents.router)
 api_router.include_router(departments.router)
 api_router.include_router(feedback.router)

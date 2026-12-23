@@ -52,7 +52,8 @@ export function buildApp(config: Config, runtime: Runtime): FastifyInstance {
       return reply.code(413).send({ code: 1, message: "Agent prompt 超出大小限制" });
     }
     const outputMode = body.outputMode ?? "json";
-    const allowedTools = (body.allowedTools ?? []).filter((name) => TOOL_NAMES.has(name));
+    const allowedTools = body.agentType === "work_plan"
+      ? [] : (body.allowedTools ?? []).filter((name) => TOOL_NAMES.has(name));
     const timeoutMs = Math.max(250, Math.min(body.timeoutMs ?? 30_000, 120_000));
     const controller = new AbortController();
     let timeoutHandle: ReturnType<typeof setTimeout> | undefined;

@@ -39,6 +39,10 @@ class MongoDB:
             # MongoDB automatically creates a unique `_id` index. Recreating it
             # with options is rejected by MongoDB 7, so no explicit index is needed.
             "departments": [],
+            "work_orders": [
+                ([("owner_id", 1), ("dept_id", 1)], {}),
+                ([("status", 1), ("dept_id", 1)], {}),
+            ],
             "documents": [
                 ([("dept_id", 1), ("status", 1)], {}),
                 ([("title", 1)], {}),

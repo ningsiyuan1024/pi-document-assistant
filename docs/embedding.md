@@ -22,6 +22,36 @@ async def check(docs_path):
 
 本地入口在进程内启动 FastAPI 生命周期，用同一个内置读者身份调用已认证的聊天路由，不监听端口。适用于同一信任范围内的资料。每次打开都会重新索引，退出时释放。多用户身份隔离、跨进程共享和长期保存请使用持久服务。同一会话应在上一轮返回后再发送下一轮。多个用户共用宿主应用时，宿主负责将已认证的会话和可选集合与其用户关联。
 
+## 工单流程
+
+`ask()` 保持只读问答语义。`work()` 先查询原文，条件满足时返回私人草稿。已有回答时，可直接调用 `prepare_work(goal, trace_id=reply.trace_id)`，复用本人的原始查询记录。
+
+```python
+async def preview(reader):
+    plan = await reader.work("Desk-D10 按绿色打印键后仍然没有回执，请帮我报修。")
+    if plan.draft is None:
+        return plan.reply.answer  # 向用户展示追问或查询结果
+    return plan.draft  # 展示用户请求、建议步骤、原文、部门和单号
+
+async def confirm(reader, order_id):
+    # 仅在申请人核对草稿并主动确认后调用
+    return await reader.submit_work(order_id)
+```
+
+仅接受有原文的摘录或通过校验的回答，所有来源须属于同一部门。缺型号时，保留原请求、补充型号，再传入 `session_id=plan.reply.session_id` 调用 `work()`。多部门时用 `collections=[目标集合]` 限定范围。原文只能说明操作依据，用户自述的故障仍需处理人核实。配置 Pi 后，`work_plan` 会收到请求和至多五段原文，禁用工具。未配置 Pi 或输出无效时使用本地模板。
+
+所有 HTTP 路径以 `/api/v1/work` 开头，沿用登录令牌。工单字段见 [WorkOrder](../backend/wenshu/schema.py)，完整示例见 [work_order.py](../examples/work_order.py)。
+
+| 操作 | Python | HTTP |
+| --- | --- | --- |
+| 根据聊天记录拟单 | `reader.prepare_work(goal, trace_id=trace_id)` | `POST /api/v1/work`，传入 `goal`、`trace_id` |
+| 申请人确认或取消 | `reader.submit_work(id)` 或 `reader.cancel_work(id)` | `POST /{id}/submit` 或 `POST /{id}/cancel` |
+| 查询单号或本人记录 | `reader.get_work(id)` 或 `reader.list_work()` | `GET /{id}` 或 `GET /api/v1/work` |
+| 管理员查看部门待办 | `operator.list_work(queue=True)` | `GET /api/v1/work?queue=true` |
+| 管理员回填结果 | `operator.resolve_work(id, result)` | `POST /{id}/resolve`，传入 `resolution` |
+
+同一身份、同一查询记录和同一请求文本重试拟单会返回原单，重新调用 `work()` 会发起新查询。提交时会复核原文，证据失效或状态冲突返回 409。部门管理员仅处理本部门已提交的工单，系统管理员可处理所有部门。申请人可撤销草稿和待办，办结后不能撤销。工单保存在本服务内，未接入外部工单系统。
+
 ## 调用独立服务
 
 宿主可复用已有的异步 HTTP 客户端。服务安装在子路径时，将该前缀保留在 `base_url`。服务令牌来自 `POST /api/v1/auth/login`；每个读者使用自己的令牌。

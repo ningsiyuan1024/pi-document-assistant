@@ -13,6 +13,7 @@ on:
       - 'backend/scripts/ingest_department_files.py'
       - 'backend/scripts/async_worker.py'
       - 'backend/app/storage/**'
+      - 'backend/wenshu/**'
       - 'backend/evaluation/manuals/**'
       - 'web/next.config.mjs'
 

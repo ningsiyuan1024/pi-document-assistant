@@ -1,7 +1,7 @@
 """Public wire format shared by the SDK and the OpenAPI schema."""
 from __future__ import annotations
 
-from typing import Optional
+from typing import Literal, Optional
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -34,3 +34,26 @@ class ChatReply(BaseModel):
     answer: str
     citations: list[Source]
     verification: Verification
+
+
+class WorkOrder(BaseModel):
+    id: str
+    trace_id: str
+    owner_id: str
+    dept_id: str
+    goal: str
+    title: str
+    suggested_steps: list[str]
+    planner: Literal["pi", "local"]
+    citations: list[Source]
+    status: Literal["draft", "open", "resolved", "cancelled"]
+    created_at: str
+    submitted_at: Optional[str] = None
+    closed_at: Optional[str] = None
+    resolved_by: Optional[str] = None
+    resolution: Optional[str] = None
+
+
+class WorkPlan(BaseModel):
+    reply: ChatReply
+    draft: Optional[WorkOrder] = None
