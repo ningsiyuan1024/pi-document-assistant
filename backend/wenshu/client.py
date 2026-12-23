@@ -6,7 +6,7 @@ from typing import AsyncIterator, Optional, Sequence, Union
 
 import httpx
 
-from .schema import ChatReply
+from .schema import ChatReply, WorkOrder, WorkPlan
 
 
 class DocumentClient:
@@ -34,6 +34,52 @@ class DocumentClient:
         if envelope["code"] != 0:
             raise RuntimeError(envelope.get("message") or "chat request failed")
         return ChatReply.model_validate(envelope["data"])
+
+    async def work(
+        self, goal: str, *, collections: Optional[Sequence[str]] = None, session_id: Optional[str] = None,
+    ) -> WorkPlan:
+        """Look up a request and prepare a private draft when the evidence permits it."""
+        goal = goal.strip()
+        if not goal or len(goal) > 2000:
+            raise ValueError("goal must contain 1 to 2000 characters")
+        reply = await self.ask(goal, collections=collections, session_id=session_id)
+        departments = {source.dept_id for source in reply.citations}
+        if (reply.trace_id and reply.verification.status in {"extractive", "passed"}
+                and len(departments) == 1 and "" not in departments):
+            return WorkPlan(reply=reply, draft=await self.prepare_work(goal, trace_id=reply.trace_id))
+        return WorkPlan(reply=reply)
+
+    async def prepare_work(self, goal: str, *, trace_id: str) -> WorkOrder:
+        """Preview a departmental request grounded in a previous answer."""
+        response = await self.http.post("api/v1/work", json={"goal": goal, "trace_id": trace_id})
+        return WorkOrder.model_validate(response.raise_for_status().json()["data"])
+
+    async def list_work(self, *, queue: bool = False) -> list[WorkOrder]:
+        """List my orders or, for administrators, the department's open queue."""
+        response = await self.http.get("api/v1/work", params={"queue": queue})
+        return [WorkOrder.model_validate(row) for row in response.raise_for_status().json()["data"]]
+
+    async def _order(self, order_id: str, action: str = "", **body: str) -> WorkOrder:
+        if len(order_id) != 64 or any(c not in "0123456789abcdef" for c in order_id):
+            raise ValueError("Invalid work order ID")
+        url = f"api/v1/work/{order_id}"
+        if action:
+            response = await self.http.post(f"{url}/{action}", json=body)
+        else:
+            response = await self.http.get(url)
+        return WorkOrder.model_validate(response.raise_for_status().json()["data"])
+
+    async def get_work(self, order_id: str) -> WorkOrder:
+        return await self._order(order_id)
+
+    async def submit_work(self, order_id: str) -> WorkOrder:
+        return await self._order(order_id, "submit")
+
+    async def cancel_work(self, order_id: str) -> WorkOrder:
+        return await self._order(order_id, "cancel")
+
+    async def resolve_work(self, order_id: str, resolution: str) -> WorkOrder:
+        return await self._order(order_id, "resolve", resolution=resolution)
 
 
 @asynccontextmanager

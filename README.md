@@ -1,6 +1,6 @@
-# Pi Work Agent · 文档助手
+# Pi Work Agent · 文档问答与工单处理
 
-把自己的产品手册、软件版本说明或办事指南接入已有应用。每次问答都返回会话 ID、回答、来源文件和校验状态。用户补充或更正版本时，下一轮重新选择适用的文档。
+把自己的产品手册、软件版本说明或办事指南接入已有应用。用户可以查原文，也可以发起办事请求。Agent 查找适用资料、追问缺失信息、拟定工单。用户确认后，工单进入对应部门的待办队列，处理人回填结果，申请人凭单号查询。
 
 ## 接入已有应用
 
@@ -8,10 +8,12 @@
 
 ```sh
 python -m pip install ./backend
-python examples/embed.py
+python examples/work_order.py
 ```
 
-先问“云笺怎样导出回执？”，补充“2.10”，再说“更正，是 2.1”。答案和引文会从“下载归档”切换到“另存文本”。将示例目录替换为自己的资料即可复用相同接口。
+演示请求是“Desk-D10 按绿色打印键后仍然没有回执，请帮我报修”。核对设备型号、原文和接收部门，输入 `y` 提交，再以处理人身份输入模拟结果。直接回车会取消提交。演示不调用外部模型，退出即清空。也可以传入 `--documents 资料目录 --goal "你的请求"`。[接入工单流程](docs/embedding.md#工单流程)
+
+只体验问答可运行 `python examples/embed.py`。先问“云笺怎样导出回执？”，补充“2.10”，再说“更正，是 2.1”。答案和引文会从“下载归档”切换到“另存文本”。
 
 ```python
 from wenshu import open_documents
@@ -50,6 +52,7 @@ docker compose exec backend python -m scripts.ingest_department_files --base /ki
 | 用户可以访问哪些资料，是否缺少型号或版本 | Python 验证身份、部门与生效文档，必要时保存原问题并追问。 |
 | 哪些原文可以作为证据 | Python 在适用范围内进行关键词和向量检索。PDF 引用带物理页码。 |
 | 如何用自然语言回答 | 配置模型后，Pi 可执行意图识别、改写、生成和校验等任务。Python 保留最终回答、引用与校验结果。 |
+| 谁决定工单去向和提交 | Pi 可拟定标题和步骤。Python 根据原文确定部门，核验申请人身份与提交时的文档状态。处理人负责回填结果。 |
 | 如何验证改动 | 离线评测通过同一个聊天 API 比对答案、来源、校验状态和后续轮次。策略回放沿用记录中的文档范围。 |
 
 [运行边界与三个上游项目的对照](docs/runtime-comparison.md) · [从一次问答看架构](docs/engineering-walkthrough.md) · [API](docs/api.md) · [反馈与策略回放](docs/loop-engineering.md)

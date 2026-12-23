@@ -31,6 +31,7 @@ COLLECTIONS = (
     "faq_cache",
     "users",
     "review_orders",
+    "work_orders",
     "test_questions",
     "strategy_versions",
     "strategy_families",
@@ -205,6 +206,10 @@ class DataStore(ABC):
         """Apply a partial update only while the observed state is still current."""
         raise NotImplementedError
 
+    async def insert_work_order(self, order: dict) -> None:
+        """Preserve the first draft and any later actions on a retried request."""
+        raise NotImplementedError
+
     async def reserve_skill_version(self, family: str, last_known: int) -> int:
         raise NotImplementedError
 
@@ -318,6 +323,9 @@ class MemoryStore(DataStore):
     def __init__(self) -> None:
         self._data: dict[str, dict[str, dict[str, Any]]] = {c: {} for c in COLLECTIONS}
 
+    async def insert_work_order(self, order: dict) -> None:
+        self._data["work_orders"].setdefault(order["_id"], copy.deepcopy(order))
+
     async def upsert(self, collection: str, doc: dict[str, Any]) -> None:
         self._ensure(collection)
         d = copy.deepcopy(doc)
@@ -416,6 +424,11 @@ class MongoStore(DataStore):
 
     def _coll(self, collection: str):
         return self.mongo.collection(collection)
+
+    async def insert_work_order(self, order: dict) -> None:
+        await self._coll("work_orders").update_one(
+            {"_id": order["_id"]}, {"$setOnInsert": order}, upsert=True,
+        )
 
     async def list_active_index_documents(
         self, dept_id: Optional[str] = None, *, doc_ids: set[str] | None = None,

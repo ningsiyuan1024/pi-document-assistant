@@ -82,6 +82,7 @@ class Settings(BaseSettings):
     pi_runtime_timeout_answer: float = 45.0
     pi_runtime_timeout_verify: float = 20.0
     pi_runtime_timeout_reflect: float = 45.0
+    pi_runtime_timeout_work_plan: float = 15.0
 
     # ---- 部门 Agent 服务发现 ----
     dept_id: str = ""

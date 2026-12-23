@@ -13,7 +13,7 @@ export interface AgentRuntime {
   tools: AgentTool[];
 }
 
-export const AGENT_TYPES = ["intent", "rewrite", "answer", "verify", "reflect"] as const;
+export const AGENT_TYPES = ["intent", "rewrite", "answer", "verify", "reflect", "work_plan"] as const;
 export type AgentType = (typeof AGENT_TYPES)[number];
 
 export interface AgentExecutionResult {
@@ -86,7 +86,7 @@ export async function executeAgent(
   signal?: AbortSignal,
 ): Promise<AgentExecutionResult> {
   const started = Date.now();
-  const tools = runtime.tools.filter((tool) => allowedTools.includes(tool.name));
+  const tools = agentType === "work_plan" ? [] : runtime.tools.filter((tool) => allowedTools.includes(tool.name));
   const output = outputMode === "json"
     ? await runAgentJson(runtime, systemPrompt, prompt, tools, signal)
     : await runAgent(runtime, systemPrompt, prompt, tools, signal);

@@ -15,7 +15,7 @@ from app.utils import metrics
 
 logger = get_logger(__name__)
 
-AgentType = Literal["intent", "rewrite", "answer", "verify", "reflect"]
+AgentType = Literal["intent", "rewrite", "answer", "verify", "reflect", "work_plan"]
 OutputMode = Literal["text", "json"]
 
 
