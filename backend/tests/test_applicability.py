@@ -54,6 +54,29 @@ async def test_model_version_and_document_scope(tmp_path, monkeypatch, binding):
     assert await ApplicabilityMap.from_path(None).resolve("A1", ["support"], store) is None
 
 
+async def test_version_does_not_remove_an_independently_named_device(tmp_path, monkeypatch, binding):
+    mapping = load_map(tmp_path, monkeypatch, [
+        binding,
+        {**binding, "version": "2.10", "file_name": "later.html"},
+        {"model": "Print-X", "model_aliases": ["PX"], "department": "devices",
+         "file_name": "printer.txt", "source": "Printer catalogue"},
+    ])
+    store = MemoryStore()
+    for name, department in [("printer.txt", "devices"), ("guide.html", "support"), ("later.html", "support")]:
+        await store.insert_document({
+            "_id": name, "dept_id": department, "status": "active", "source": {"file_name": name},
+        })
+
+    query = "PX 和 A1 v2.10 同时失败"
+    assert await mapping.resolve(query, None, store) == ["later.html", "printer.txt"]
+    assert await mapping.resolve(query, ["support"], store) == ["later.html"]
+    assert await mapping.resolve(query, ["devices"], store) == ["printer.txt"]
+    assert await mapping.resolve("PX v2.10", None, store) == []
+    assert await mapping.resolve("PX 和 A1 v9.99", None, store) == []
+    await store.update_document("printer.txt", {"status": "archived"})
+    assert await mapping.resolve(query, None, store) == ["later.html"]
+
+
 async def test_version_only_binding_and_changed_file(tmp_path, monkeypatch):
     digest = "sha256:" + "a" * 64
     mapping = load_map(tmp_path, monkeypatch, [{
